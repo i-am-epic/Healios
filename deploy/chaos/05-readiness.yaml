@@ -1,0 +1,46 @@
+# Readiness probe failure — switches to unhealthy after delay
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaos-readiness
+  namespace: healios-chaos
+  labels:
+    app: chaosapp
+    chaos: readiness
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chaosapp
+      chaos: readiness
+  template:
+    metadata:
+      labels:
+        app: chaosapp
+        chaos: readiness
+    spec:
+      containers:
+        - name: chaosapp
+          image: healios/chaosapp:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CHAOS_MODE
+              value: "readiness-fail"
+            - name: CHAOS_DELAY_SEC
+              value: "15"
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 50m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 3
+            failureThreshold: 3

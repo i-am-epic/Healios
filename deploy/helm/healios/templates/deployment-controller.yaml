@@ -1,0 +1,126 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "healios.fullname" . }}-controller
+  labels:
+    {{- include "healios.labels" . | nindent 4 }}
+    app.kubernetes.io/component: controller
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "healios.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: controller
+  template:
+    metadata:
+      labels:
+        {{- include "healios.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: controller
+    spec:
+      serviceAccountName: {{ include "healios.serviceAccountName" . }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: controller
+          image: "{{ .Values.controller.image.repository }}:{{ .Values.controller.image.tag }}"
+          imagePullPolicy: {{ .Values.controller.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.controller.port }}
+              protocol: TCP
+            - name: metrics
+              containerPort: {{ .Values.controller.metricsPort }}
+              protocol: TCP
+          env:
+            - name: HEALIOS_DEMO_PORT
+              value: {{ .Values.config.demoPort | quote }}
+            - name: HEALIOS_STORAGE_DSN
+              value: {{ .Values.config.storageDSN | quote }}
+            - name: HEALIOS_STORAGE_RETAIN_DAYS
+              value: {{ .Values.config.storageRetainDays | quote }}
+            - name: HEALIOS_METRICS_ENABLED
+              value: {{ .Values.config.metricsEnabled | quote }}
+            - name: HEALIOS_METRICS_PORT
+              value: {{ .Values.config.metricsPort | quote }}
+            - name: HEALIOS_METRICS_PATH
+              value: {{ .Values.config.metricsPath | quote }}
+            - name: HEALIOS_RBAC_ENABLED
+              value: {{ .Values.config.rbacEnabled | quote }}
+            - name: HEALIOS_RBAC_APPROVAL_REQUIRED
+              value: {{ .Values.config.rbacApprovalRequired | quote }}
+            - name: HEALIOS_RBAC_APPROVAL_TIMEOUT
+              value: {{ .Values.config.rbacApprovalTimeout | quote }}
+            - name: HEALIOS_WATCH_RESYNC_PERIOD
+              value: {{ .Values.config.watchResyncPeriod | quote }}
+            - name: HEALIOS_WATCH_NAMESPACES
+              value: {{ .Values.config.watchNamespaces | quote }}
+            - name: HEALIOS_DEDUPLICATE_WINDOW
+              value: {{ .Values.config.deduplicateWindow | quote }}
+            - name: HEALIOS_NOTIFY_ENABLED
+              value: {{ .Values.config.notifyEnabled | quote }}
+            - name: HEALIOS_NOTIFY_ON_HEALED
+              value: {{ .Values.config.notifyOnHealed | quote }}
+            - name: HEALIOS_NOTIFY_ON_BLOCKED
+              value: {{ .Values.config.notifyOnBlocked | quote }}
+            - name: HEALIOS_NOTIFY_TTF_CRITICAL_MINUTES
+              value: {{ .Values.config.notifyTTFCriticalMinutes | quote }}
+            {{- $secretName := include "healios.secretName" . }}
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secretName }}
+                  key: GEMINI_API_KEY
+                  optional: true
+            - name: HEALIOS_RBAC_TOKEN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secretName }}
+                  key: HEALIOS_RBAC_TOKEN_SECRET
+                  optional: true
+            - name: HEALIOS_NOTIFY_SLACK_WEBHOOK
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secretName }}
+                  key: HEALIOS_NOTIFY_SLACK_WEBHOOK
+                  optional: true
+            - name: HEALIOS_NOTIFY_PAGERDUTY_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secretName }}
+                  key: HEALIOS_NOTIFY_PAGERDUTY_KEY
+                  optional: true
+          {{- if .Values.persistence.enabled }}
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          {{- end }}
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.controller.resources | nindent 12 }}
+      {{- if .Values.persistence.enabled }}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ include "healios.fullname" . }}-data
+      {{- end }}

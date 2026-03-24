@@ -1,0 +1,32 @@
+# ImagePullBackOff — references a non-existent image → ImagePullBackOff
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaos-imagepull
+  namespace: healios-chaos
+  labels:
+    app: chaosapp
+    chaos: imagepull
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chaosapp
+      chaos: imagepull
+  template:
+    metadata:
+      labels:
+        app: chaosapp
+        chaos: imagepull
+    spec:
+      containers:
+        - name: chaosapp
+          image: healios/this-image-does-not-exist:v999
+          imagePullPolicy: Always
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 50m
+            limits:
+              memory: 64Mi
+              cpu: 100m

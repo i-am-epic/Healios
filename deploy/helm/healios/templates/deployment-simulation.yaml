@@ -1,0 +1,43 @@
+{{- if .Values.simulation.enabled -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "healios.fullname" . }}-simulation
+  labels:
+    {{- include "healios.labels" . | nindent 4 }}
+    app.kubernetes.io/component: simulation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "healios.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: simulation
+  template:
+    metadata:
+      labels:
+        {{- include "healios.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: simulation
+    spec:
+      containers:
+        - name: simulation
+          image: "{{ .Values.simulation.image.repository }}:{{ .Values.simulation.image.tag }}"
+          imagePullPolicy: {{ .Values.simulation.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.simulation.port }}
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          resources:
+            {{- toYaml .Values.simulation.resources | nindent 12 }}
+{{- end }}

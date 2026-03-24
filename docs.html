@@ -1,0 +1,4778 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healios — Project Master Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080c14;
+        --bg2: #0d1320;
+        --bg3: #121929;
+        --bg4: #1a2236;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(255, 255, 255, 0.12);
+        --text: #e8edf5;
+        --text2: #8b96a8;
+        --text3: #556070;
+        --teal: #00d4aa;
+        --teal-dim: rgba(0, 212, 170, 0.12);
+        --teal-glow: rgba(0, 212, 170, 0.25);
+        --amber: #f5a623;
+        --amber-dim: rgba(245, 166, 35, 0.1);
+        --blue: #3b82f6;
+        --blue-dim: rgba(59, 130, 246, 0.12);
+        --red: #f05252;
+        --red-dim: rgba(240, 82, 82, 0.1);
+        --green: #10b981;
+        --green-dim: rgba(16, 185, 129, 0.1);
+        --purple: #8b5cf6;
+        --purple-dim: rgba(139, 92, 246, 0.1);
+        --sidebar-w: 240px;
+        --radius: 8px;
+        --radius-lg: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.7;
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: var(--sidebar-w);
+        min-height: 100vh;
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        flex-shrink: 0;
+        padding: 0 0 40px;
+      }
+
+      .sidebar-brand {
+        padding: 24px 20px 20px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 12px;
+      }
+
+      .brand-name {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--teal), #60a5fa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.3px;
+      }
+
+      .brand-sub {
+        font-size: 11px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin-top: 3px;
+      }
+
+      .nav-section {
+        padding: 4px 12px;
+        font-size: 10px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        margin: 16px 0 4px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 20px;
+        font-size: 13px;
+        color: var(--text2);
+        cursor: pointer;
+        transition: all 0.15s;
+        border-left: 2px solid transparent;
+        text-decoration: none;
+      }
+
+      .nav-item:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .nav-item.active {
+        color: var(--teal);
+        background: var(--teal-dim);
+        border-left-color: var(--teal);
+      }
+
+      .nav-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.5;
+        flex-shrink: 0;
+      }
+
+      /* MAIN CONTENT */
+      .main {
+        flex: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 48px 48px 80px;
+      }
+
+      /* SECTIONS */
+      .section {
+        margin-bottom: 72px;
+        scroll-margin-top: 32px;
+      }
+
+      .section-label {
+        font-size: 11px;
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+      }
+
+      h2 {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      h3 {
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: var(--text);
+      }
+
+      p {
+        color: var(--text2);
+        margin-bottom: 14px;
+      }
+      p:last-child {
+        margin-bottom: 0;
+      }
+
+      .lead {
+        font-size: 17px;
+        color: var(--text);
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+
+      /* DIVIDER */
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 40px 0;
+      }
+
+      /* CALLOUT */
+      .callout {
+        border-left: 3px solid var(--teal);
+        background: var(--teal-dim);
+        padding: 14px 18px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        margin: 20px 0;
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .callout-warn {
+        border-left-color: var(--amber);
+        background: var(--amber-dim);
+      }
+
+      .callout-red {
+        border-left-color: var(--red);
+        background: var(--red-dim);
+      }
+
+      /* BADGE */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 100px;
+        font-size: 12px;
+        font-weight: 500;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .badge-teal {
+        background: var(--teal-dim);
+        color: var(--teal);
+      }
+      .badge-amber {
+        background: var(--amber-dim);
+        color: var(--amber);
+      }
+      .badge-blue {
+        background: var(--blue-dim);
+        color: var(--blue);
+      }
+      .badge-red {
+        background: var(--red-dim);
+        color: var(--red);
+      }
+      .badge-green {
+        background: var(--green-dim);
+        color: var(--green);
+      }
+      .badge-purple {
+        background: var(--purple-dim);
+        color: var(--purple);
+      }
+
+      /* CARD GRID */
+      .card-grid {
+        display: grid;
+        gap: 16px;
+        margin: 24px 0;
+      }
+
+      .card-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card-grid-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      .card-grid-4 {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+      }
+
+      .card {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        transition: border-color 0.2s;
+      }
+
+      .card:hover {
+        border-color: var(--border2);
+      }
+
+      .card-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+
+      .card h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .card p {
+        font-size: 13px;
+      }
+
+      /* NAME COMPARISON TABLE */
+      .name-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 24px 0;
+      }
+
+      .name-table th {
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text3);
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 500;
+      }
+
+      .name-table td {
+        padding: 14px 16px;
+        font-size: 14px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text2);
+        vertical-align: top;
+      }
+
+      .name-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .name-table td:first-child {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--text);
+      }
+
+      .recommended-row td {
+        background: rgba(0, 212, 170, 0.04);
+      }
+
+      /* ARCHITECTURE DIAGRAM */
+      .diagram-wrap {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        margin: 28px 0;
+        overflow-x: auto;
+      }
+
+      /* PHASE TIMELINE */
+      .timeline {
+        position: relative;
+        margin: 32px 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 18px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--border2);
+      }
+
+      .timeline-item {
+        padding-left: 56px;
+        position: relative;
+        margin-bottom: 36px;
+      }
+
+      .timeline-dot {
+        position: absolute;
+        left: 0;
+        top: 4px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        z-index: 1;
+      }
+
+      .phase-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+
+      .phase-header h3 {
+        margin: 0;
+      }
+
+      .phase-body {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 18px 20px;
+      }
+
+      .phase-items {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .phase-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--text2);
+      }
+
+      .phase-item::before {
+        content: "→";
+        color: var(--teal);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      /* TECH STACK */
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+
+      .tech-item {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .tech-name {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .tech-role {
+        font-size: 12px;
+        color: var(--text3);
+      }
+
+      /* TEST TABLE */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 14px;
+      }
+
+      .data-table th {
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text3);
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .data-table td {
+        padding: 12px 16px;
+        color: var(--text2);
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.5;
+      }
+
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+      .data-table tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .data-table td:first-child {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      /* CODE BLOCK */
+      .code-block {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: var(--text2);
+        overflow-x: auto;
+        margin: 16px 0;
+        line-height: 1.6;
+      }
+
+      .code-block .kw {
+        color: var(--teal);
+      }
+      .code-block .str {
+        color: var(--amber);
+      }
+      .code-block .cm {
+        color: var(--text3);
+      }
+      .code-block .fn {
+        color: #60a5fa;
+      }
+
+      /* HERO SECTION */
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--teal-dim);
+        border: 1px solid rgba(0, 212, 170, 0.2);
+        border-radius: 100px;
+        padding: 5px 14px 5px 8px;
+        font-size: 12px;
+        color: var(--teal);
+        margin-bottom: 20px;
+      }
+
+      .hero-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--teal);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+
+      .gradient-text {
+        background: linear-gradient(
+          135deg,
+          #fff 0%,
+          var(--teal) 60%,
+          #60a5fa 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* UI MOCKUP */
+      .mockup-wrap {
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        margin: 24px 0;
+      }
+
+      .mockup-titlebar {
+        background: var(--bg3);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .mockup-dots {
+        display: flex;
+        gap: 6px;
+      }
+      .mockup-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .dot-red {
+        background: #f05252;
+        opacity: 0.7;
+      }
+      .dot-yellow {
+        background: #f5a623;
+        opacity: 0.7;
+      }
+      .dot-green {
+        background: #10b981;
+        opacity: 0.7;
+      }
+      .mockup-url {
+        font-size: 12px;
+        color: var(--text3);
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* STAT CARDS */
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        padding: 20px;
+        background: var(--bg3);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stat-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+      }
+
+      .stat-label {
+        font-size: 11px;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+      .stat-value {
+        font-family: "Syne", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .stat-sub {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 3px;
+      }
+      .stat-teal {
+        color: var(--teal);
+      }
+      .stat-amber {
+        color: var(--amber);
+      }
+      .stat-red {
+        color: var(--red);
+      }
+      .stat-green {
+        color: var(--green);
+      }
+
+      /* EXPANSION STEPS */
+      .expand-steps {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin: 20px 0;
+      }
+
+      .expand-step {
+        display: flex;
+        gap: 16px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 18px 20px;
+      }
+
+      .expand-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--teal);
+        background: var(--teal-dim);
+        border-radius: var(--radius);
+        padding: 4px 8px;
+        height: fit-content;
+        white-space: nowrap;
+      }
+
+      .expand-content h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .expand-content p {
+        font-size: 13px;
+      }
+
+      /* CHECKLIST */
+      .checklist {
+        margin: 14px 0;
+      }
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+        color: var(--text2);
+      }
+      .check-item:last-child {
+        border-bottom: none;
+      }
+      .check-box {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1.5px solid var(--border2);
+        flex-shrink: 0;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .check-box.done {
+        background: var(--teal-dim);
+        border-color: var(--teal);
+      }
+      .check-box.done::after {
+        content: "✓";
+        font-size: 11px;
+        color: var(--teal);
+      }
+
+      /* SVG LABELS */
+      .svg-container {
+        overflow-x: auto;
+      }
+
+      /* WEEK PLAN */
+      .week-grid {
+        display: grid;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .week-row {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .week-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--teal);
+        padding-top: 10px;
+      }
+
+      .week-content {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+      }
+
+      .week-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+
+      .week-tasks {
+        font-size: 13px;
+        color: var(--text2);
+      }
+
+      /* FLOW DIAGRAM */
+      .flow-diagram {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow-x: auto;
+        padding: 16px 0;
+        margin: 20px 0;
+      }
+
+      .flow-node {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        text-align: center;
+        flex-shrink: 0;
+        min-width: 110px;
+      }
+
+      .flow-node-label {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .flow-node-sub {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .flow-arrow {
+        color: var(--text3);
+        padding: 0 4px;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .flow-node.accent {
+        background: var(--teal-dim);
+        border-color: rgba(0, 212, 170, 0.3);
+      }
+      .flow-node.accent .flow-node-label {
+        color: var(--teal);
+      }
+
+      @media (max-width: 900px) {
+        .sidebar {
+          display: none;
+        }
+        .main {
+          padding: 24px 20px;
+        }
+        .card-grid-2,
+        .card-grid-3,
+        .card-grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .stat-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-name">Healios</div>
+        <div class="brand-sub">Master Plan v1.1</div>
+      </div>
+
+      <div class="nav-section">Identity</div>
+      <a href="#naming" class="nav-item"
+        ><span class="nav-dot"></span>Naming & Branding</a
+      >
+      <a href="#vision" class="nav-item"
+        ><span class="nav-dot"></span>Vision & Market</a
+      >
+
+      <div class="nav-section">Architecture</div>
+      <a href="#architecture" class="nav-item"
+        ><span class="nav-dot"></span>System Architecture</a
+      >
+      <a href="#twin-loop" class="nav-item"
+        ><span class="nav-dot"></span>Digital Twin Loop</a
+      >
+      <a href="#cloudevents" class="nav-item" style="color: var(--teal)"
+        ><span class="nav-dot"></span>CloudEvents Standard ★</a
+      >
+
+      <div class="nav-section">Plan</div>
+      <a href="#mvp" class="nav-item"
+        ><span class="nav-dot"></span>MVP Specification</a
+      >
+      <a href="#roadmap" class="nav-item"
+        ><span class="nav-dot"></span>Phased Roadmap</a
+      >
+      <a href="#build" class="nav-item"
+        ><span class="nav-dot"></span>Build Plan</a
+      >
+
+      <div class="nav-section">Product</div>
+      <a href="#ui" class="nav-item"
+        ><span class="nav-dot"></span>UI / Dashboard</a
+      >
+      <a href="#techstack" class="nav-item"
+        ><span class="nav-dot"></span>Tech Stack</a
+      >
+
+      <div class="nav-section">Quality</div>
+      <a href="#chaos-data" class="nav-item" style="color: var(--amber)"
+        ><span class="nav-dot"></span>Chaos as Data Gen ★</a
+      >
+      <a href="#testplan" class="nav-item"
+        ><span class="nav-dot"></span>Test Plan</a
+      >
+
+      <div class="nav-section">Growth</div>
+      <a href="#expansion" class="nav-item"
+        ><span class="nav-dot"></span>Expansion Strategy</a
+      >
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- HERO -->
+      <div class="section" id="hero">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Autonomous Infrastructure Intelligence
+        </div>
+        <h1 class="gradient-text">Healios</h1>
+        <p class="lead">
+          A closed-loop, simulation-driven autonomous control system for
+          Kubernetes — that detects, predicts, simulates, and heals
+          infrastructure before humans even open a laptop.
+        </p>
+        <div
+          style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px"
+        >
+          <span class="badge badge-teal">Phase 1 MVP</span>
+          <span class="badge badge-amber">Digital Twin</span>
+          <span class="badge badge-blue">Kubernetes</span>
+          <span class="badge badge-purple">Autonomous Control</span>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- NAMING -->
+      <div class="section" id="naming">
+        <div class="section-label">01 — Identity</div>
+        <h2>Naming & Branding</h2>
+
+        <p>
+          Your instinct is good. "Healios" works — "heal" (the function) +
+          "Helios" (Greek sun god, implying illumination and clarity). It's
+          distinctive and memorable. But here are better alternatives evaluated
+          on brandability, tech resonance, and domain availability.
+        </p>
+
+        <table class="name-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Origin / Meaning</th>
+              <th>Fit Score</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="recommended-row">
+              <td>
+                Kairos
+                <span
+                  class="badge badge-teal"
+                  style="font-size: 10px; margin-left: 6px"
+                  >Recommended</span
+                >
+              </td>
+              <td>
+                Greek: "the opportune moment" — acting at exactly the right time
+              </td>
+              <td><span class="badge badge-teal">★★★★★</span></td>
+              <td>
+                Perfect conceptual fit. Short, memorable, powerful meaning.
+                Domain likely available.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Healios
+                <span
+                  class="badge badge-amber"
+                  style="font-size: 10px; margin-left: 6px"
+                  >Your Pick</span
+                >
+              </td>
+              <td>Heal + Helios (Greek sun god)</td>
+              <td><span class="badge badge-amber">★★★★☆</span></td>
+              <td>
+                Good. Clear function, unique. Could be confused with "helios" in
+                medical contexts.
+              </td>
+            </tr>
+            <tr>
+              <td>Synapse</td>
+              <td>Neural connection / intelligent response</td>
+              <td><span class="badge badge-blue">★★★☆☆</span></td>
+              <td>
+                Multiple existing products use this name. Low availability.
+              </td>
+            </tr>
+            <tr>
+              <td>Praxis</td>
+              <td>Greek: action through knowledge</td>
+              <td><span class="badge badge-blue">★★★★☆</span></td>
+              <td>
+                Excellent meaning, clean sound. Some existing SaaS use it.
+              </td>
+            </tr>
+            <tr>
+              <td>Autonix</td>
+              <td>Autonomous + Unix/Linux heritage</td>
+              <td><span class="badge badge-blue">★★★☆☆</span></td>
+              <td>
+                Good for developer audience, less memorable to enterprise
+                buyers.
+              </td>
+            </tr>
+            <tr>
+              <td>Tessera</td>
+              <td>Latin: puzzle piece that completes the picture</td>
+              <td><span class="badge badge-blue">★★★☆☆</span></td>
+              <td>
+                Poetic, unusual. Harder to spell/remember for non-English
+                speakers.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <strong>Verdict:</strong> If you want the strongest possible brand —
+          go with <strong>Kairos</strong>. If you're attached to the "heal"
+          concept being explicit in the name — keep <strong>Healios</strong>.
+          Both are viable. This document uses Healios going forward, but the
+          architecture is identical either way.
+        </div>
+
+        <div class="card-grid card-grid-2" style="margin-top: 24px">
+          <div class="card">
+            <h3>Tagline Options</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box done"></div>
+                "Infrastructure that heals itself."
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                "Simulate before you act."
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                "Autonomous ops, zero surprises."
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                "Your cluster's immune system."
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Brand Principles</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Trust through transparency (dry-run first)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Simulation > reaction
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Explain every decision
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Never destructive, always reversible
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- VISION & MARKET -->
+      <div class="section" id="vision">
+        <div class="section-label">02 — Context</div>
+        <h2>Vision & Market Position</h2>
+
+        <p>
+          Healios sits at the intersection of three multi-billion dollar markets
+          that have never been properly unified:
+        </p>
+
+        <div class="card-grid card-grid-3">
+          <div class="card">
+            <div class="card-icon" style="background: var(--blue-dim)">🔍</div>
+            <h3>AIOps</h3>
+            <p>
+              Dynatrace, Datadog, New Relic — detect and diagnose but never act.
+              Read-only intelligence.
+            </p>
+            <div style="margin-top: 12px">
+              <span class="badge badge-red">Gap: no action</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: var(--amber-dim)">⚡</div>
+            <h3>Auto-Remediation</h3>
+            <p>
+              Robusta, Shoreline — react and fix but with no prediction. Purely
+              rule-based triggers.
+            </p>
+            <div style="margin-top: 12px">
+              <span class="badge badge-red">Gap: no simulation</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-icon" style="background: var(--purple-dim)">
+              💰
+            </div>
+            <h3>Resource Optimization</h3>
+            <p>
+              ScaleOps, Cast AI — optimize cost and scaling but ignore all other
+              failure scenarios.
+            </p>
+            <div style="margin-top: 12px">
+              <span class="badge badge-red">Gap: too narrow</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 24px">
+          <strong>The white space:</strong> Nobody owns "simulate the fix before
+          applying it." That trust gap — the reason ops teams won't let AI touch
+          production — is exactly what Healios solves. You're not building
+          smarter alerting. You're building the world's first
+          <em>closed-loop autonomous controller</em> for Kubernetes.
+        </div>
+
+        <div style="margin-top: 28px">
+          <h3>Who Buys This</h3>
+          <div class="card-grid card-grid-2">
+            <div class="card">
+              <div class="badge badge-teal" style="margin-bottom: 10px">
+                Primary
+              </div>
+              <h3>Mid-to-large Engineering Orgs</h3>
+              <p>
+                50–500 engineers, running Kubernetes at scale, tired of 3am
+                pages. Can't afford Google's internal tooling but need that
+                capability.
+              </p>
+            </div>
+            <div class="card">
+              <div class="badge badge-blue" style="margin-bottom: 10px">
+                Secondary
+              </div>
+              <h3>Platform / SRE Teams</h3>
+              <p>
+                Teams responsible for cluster reliability who want to reduce
+                MTTR and eliminate repetitive runbook execution.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- ARCHITECTURE -->
+      <div class="section" id="architecture">
+        <div class="section-label">03 — Architecture</div>
+        <h2>System Architecture</h2>
+
+        <p>
+          Healios is a 5-layer control system. Each layer is independently
+          deployable and testable. The key insight: this is a
+          <em>control systems</em> architecture, not a monitoring tool with some
+          automation bolted on.
+        </p>
+
+        <div class="diagram-wrap svg-container">
+          <svg
+            width="100%"
+            viewBox="0 0 780 580"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <marker
+                id="arr"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path
+                  d="M2 1L8 5L2 9"
+                  fill="none"
+                  stroke="#00d4aa"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </marker>
+              <marker
+                id="arr-gray"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path
+                  d="M2 1L8 5L2 9"
+                  fill="none"
+                  stroke="#556070"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </marker>
+            </defs>
+
+            <!-- Layer 1: Telemetry -->
+            <rect
+              x="40"
+              y="30"
+              width="700"
+              height="80"
+              rx="10"
+              fill="rgba(59,130,246,0.08)"
+              stroke="rgba(59,130,246,0.25)"
+              stroke-width="1"
+            />
+            <text
+              x="56"
+              y="54"
+              font-family="'Syne', sans-serif"
+              font-size="11"
+              fill="#3b82f6"
+              letter-spacing="1.5"
+              font-weight="600"
+            >
+              LAYER 1 — TELEMETRY
+            </text>
+            <!-- Sub-boxes in layer 1 -->
+            <rect
+              x="60"
+              y="62"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(59,130,246,0.15)"
+              stroke="rgba(59,130,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="125"
+              y="84"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#93c5fd"
+            >
+              Prometheus
+            </text>
+            <rect
+              x="210"
+              y="62"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(59,130,246,0.15)"
+              stroke="rgba(59,130,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="275"
+              y="84"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#93c5fd"
+            >
+              OpenTelemetry
+            </text>
+            <rect
+              x="360"
+              y="62"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(59,130,246,0.15)"
+              stroke="rgba(59,130,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="425"
+              y="84"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#93c5fd"
+            >
+              K8s Events API
+            </text>
+            <rect
+              x="510"
+              y="62"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(59,130,246,0.15)"
+              stroke="rgba(59,130,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="575"
+              y="84"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#93c5fd"
+            >
+              Structured Logs
+            </text>
+
+            <!-- Arrow 1→2 -->
+            <line
+              x1="390"
+              y1="110"
+              x2="390"
+              y2="138"
+              stroke="#00d4aa"
+              stroke-width="1"
+              stroke-dasharray="4 3"
+              marker-end="url(#arr)"
+            />
+            <text
+              x="400"
+              y="127"
+              font-family="'JetBrains Mono', monospace"
+              font-size="10"
+              fill="#556070"
+            >
+              EventHub / Kafka
+            </text>
+
+            <!-- Layer 2: Diagnosis -->
+            <rect
+              x="40"
+              y="140"
+              width="700"
+              height="80"
+              rx="10"
+              fill="rgba(139,92,246,0.08)"
+              stroke="rgba(139,92,246,0.25)"
+              stroke-width="1"
+            />
+            <text
+              x="56"
+              y="164"
+              font-family="'Syne', sans-serif"
+              font-size="11"
+              fill="#8b5cf6"
+              letter-spacing="1.5"
+              font-weight="600"
+            >
+              LAYER 2 — DIAGNOSIS ENGINE
+            </text>
+            <rect
+              x="60"
+              y="172"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(139,92,246,0.15)"
+              stroke="rgba(139,92,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="135"
+              y="194"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#c4b5fd"
+            >
+              Anomaly Detection
+            </text>
+            <rect
+              x="230"
+              y="172"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(139,92,246,0.15)"
+              stroke="rgba(139,92,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="305"
+              y="194"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#c4b5fd"
+            >
+              Root Cause Analysis
+            </text>
+            <rect
+              x="400"
+              y="172"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(139,92,246,0.15)"
+              stroke="rgba(139,92,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="475"
+              y="194"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#c4b5fd"
+            >
+              Prediction (TTF)
+            </text>
+            <rect
+              x="570"
+              y="172"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(139,92,246,0.15)"
+              stroke="rgba(139,92,246,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="645"
+              y="194"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#c4b5fd"
+            >
+              Confidence Score
+            </text>
+
+            <!-- Arrow 2→3 -->
+            <line
+              x1="390"
+              y1="220"
+              x2="390"
+              y2="248"
+              stroke="#00d4aa"
+              stroke-width="1"
+              stroke-dasharray="4 3"
+              marker-end="url(#arr)"
+            />
+
+            <!-- Layer 3: Digital Twin (KEY LAYER) -->
+            <rect
+              x="40"
+              y="250"
+              width="700"
+              height="80"
+              rx="10"
+              fill="rgba(0,212,170,0.08)"
+              stroke="rgba(0,212,170,0.35)"
+              stroke-width="1.5"
+            />
+            <text
+              x="56"
+              y="274"
+              font-family="'Syne', sans-serif"
+              font-size="11"
+              fill="#00d4aa"
+              letter-spacing="1.5"
+              font-weight="600"
+            >
+              LAYER 3 — DIGITAL TWIN SIMULATOR ★ Core Differentiator
+            </text>
+            <rect
+              x="60"
+              y="282"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(0,212,170,0.15)"
+              stroke="rgba(0,212,170,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="135"
+              y="304"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#5eead4"
+            >
+              Cluster State Model
+            </text>
+            <rect
+              x="230"
+              y="282"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(0,212,170,0.15)"
+              stroke="rgba(0,212,170,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="305"
+              y="304"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#5eead4"
+            >
+              Action Simulation
+            </text>
+            <rect
+              x="400"
+              y="282"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(0,212,170,0.15)"
+              stroke="rgba(0,212,170,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="475"
+              y="304"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#5eead4"
+            >
+              Risk Assessment
+            </text>
+            <rect
+              x="570"
+              y="282"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(0,212,170,0.15)"
+              stroke="rgba(0,212,170,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="645"
+              y="304"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#5eead4"
+            >
+              Outcome Prediction
+            </text>
+
+            <!-- Arrow 3→4 -->
+            <line
+              x1="390"
+              y1="330"
+              x2="390"
+              y2="358"
+              stroke="#00d4aa"
+              stroke-width="1"
+              stroke-dasharray="4 3"
+              marker-end="url(#arr)"
+            />
+
+            <!-- Layer 4: Decision -->
+            <rect
+              x="40"
+              y="360"
+              width="700"
+              height="80"
+              rx="10"
+              fill="rgba(245,166,35,0.08)"
+              stroke="rgba(245,166,35,0.25)"
+              stroke-width="1"
+            />
+            <text
+              x="56"
+              y="384"
+              font-family="'Syne', sans-serif"
+              font-size="11"
+              fill="#f5a623"
+              letter-spacing="1.5"
+              font-weight="600"
+            >
+              LAYER 4 — DECISION ENGINE
+            </text>
+            <rect
+              x="60"
+              y="392"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(245,166,35,0.12)"
+              stroke="rgba(245,166,35,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="135"
+              y="414"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#fcd34d"
+            >
+              State Machine
+            </text>
+            <rect
+              x="230"
+              y="392"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(245,166,35,0.12)"
+              stroke="rgba(245,166,35,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="305"
+              y="414"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#fcd34d"
+            >
+              Hard Guardrails
+            </text>
+            <rect
+              x="400"
+              y="392"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(245,166,35,0.12)"
+              stroke="rgba(245,166,35,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="475"
+              y="414"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#fcd34d"
+            >
+              Dry-Run Mode
+            </text>
+            <rect
+              x="570"
+              y="392"
+              width="150"
+              height="36"
+              rx="6"
+              fill="rgba(245,166,35,0.12)"
+              stroke="rgba(245,166,35,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="645"
+              y="414"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#fcd34d"
+            >
+              Human Override
+            </text>
+
+            <!-- Arrow 4→5 -->
+            <line
+              x1="390"
+              y1="440"
+              x2="390"
+              y2="468"
+              stroke="#00d4aa"
+              stroke-width="1"
+              stroke-dasharray="4 3"
+              marker-end="url(#arr)"
+            />
+
+            <!-- Layer 5: Action -->
+            <rect
+              x="40"
+              y="470"
+              width="700"
+              height="80"
+              rx="10"
+              fill="rgba(16,185,129,0.08)"
+              stroke="rgba(16,185,129,0.25)"
+              stroke-width="1"
+            />
+            <text
+              x="56"
+              y="494"
+              font-family="'Syne', sans-serif"
+              font-size="11"
+              fill="#10b981"
+              letter-spacing="1.5"
+              font-weight="600"
+            >
+              LAYER 5 — ACTION EXECUTOR
+            </text>
+            <rect
+              x="60"
+              y="502"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(16,185,129,0.12)"
+              stroke="rgba(16,185,129,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="125"
+              y="524"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#6ee7b7"
+            >
+              Pod Restart
+            </text>
+            <rect
+              x="210"
+              y="502"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(16,185,129,0.12)"
+              stroke="rgba(16,185,129,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="275"
+              y="524"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#6ee7b7"
+            >
+              Scale Up/Down
+            </text>
+            <rect
+              x="360"
+              y="502"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(16,185,129,0.12)"
+              stroke="rgba(16,185,129,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="425"
+              y="524"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#6ee7b7"
+            >
+              Resource Limit Fix
+            </text>
+            <rect
+              x="510"
+              y="502"
+              width="130"
+              height="36"
+              rx="6"
+              fill="rgba(16,185,129,0.12)"
+              stroke="rgba(16,185,129,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="575"
+              y="524"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#6ee7b7"
+            >
+              Rollback
+            </text>
+            <rect
+              x="660"
+              y="502"
+              width="60"
+              height="36"
+              rx="6"
+              fill="rgba(16,185,129,0.12)"
+              stroke="rgba(16,185,129,0.3)"
+              stroke-width="0.5"
+            />
+            <text
+              x="690"
+              y="524"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="13"
+              fill="#6ee7b7"
+            >
+              +more
+            </text>
+
+            <!-- Feedback arrow (right side) -->
+            <path
+              d="M748 524 L762 524 L762 90 L748 90"
+              fill="none"
+              stroke="#556070"
+              stroke-width="1"
+              stroke-dasharray="3 3"
+            />
+            <line
+              x1="748"
+              y1="90"
+              x2="762"
+              y2="90"
+              stroke="#556070"
+              stroke-width="1"
+            />
+            <text
+              x="770"
+              y="310"
+              font-family="'JetBrains Mono', monospace"
+              font-size="10"
+              fill="#556070"
+              transform="rotate(90, 770, 310)"
+            >
+              Feedback Loop
+            </text>
+          </svg>
+        </div>
+
+        <div class="card-grid card-grid-2">
+          <div class="callout">
+            <strong>Control Systems Framing</strong><br />
+            Think of Healios like a PID controller, not like an alerting system.
+            Your cluster is the plant. Metrics are sensors. The twin is the
+            model. The engine is the controller. Outcomes feed back to improve
+            the model. This framing is what makes it "next-level."
+          </div>
+          <div class="callout callout-warn">
+            <strong>Non-negotiable: Guardrails First</strong><br />
+            Before any AI decision runs, hard rules execute first. Never delete
+            a namespace. Never scale below 1 replica without explicit
+            confirmation. Never take cascading actions. Safety is not optional
+            at any phase.
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- DIGITAL TWIN LOOP -->
+      <div class="section" id="twin-loop">
+        <div class="section-label">04 — Core Concept</div>
+        <h2>The Digital Twin Loop</h2>
+
+        <p>
+          This is the single most important concept in Healios. Every other
+          system in the market acts directly on production. Healios runs the
+          proposed action through a simulation first, scores it, and only
+          applies it if the confidence exceeds a threshold.
+        </p>
+
+        <div class="diagram-wrap svg-container">
+          <svg
+            width="100%"
+            viewBox="0 0 780 320"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <marker
+                id="arr2"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path
+                  d="M2 1L8 5L2 9"
+                  fill="none"
+                  stroke="#00d4aa"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </marker>
+              <marker
+                id="arr-red"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path
+                  d="M2 1L8 5L2 9"
+                  fill="none"
+                  stroke="#f05252"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </marker>
+            </defs>
+
+            <!-- Step 1: Live Cluster -->
+            <rect
+              x="20"
+              y="120"
+              width="130"
+              height="60"
+              rx="8"
+              fill="rgba(59,130,246,0.12)"
+              stroke="rgba(59,130,246,0.4)"
+              stroke-width="1"
+            />
+            <text
+              x="85"
+              y="147"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="13"
+              font-weight="600"
+              fill="#93c5fd"
+            >
+              Live Cluster
+            </text>
+            <text
+              x="85"
+              y="165"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              Incident detected
+            </text>
+
+            <!-- Arrow 1→2 -->
+            <line
+              x1="150"
+              y1="150"
+              x2="188"
+              y2="150"
+              stroke="#00d4aa"
+              stroke-width="1.5"
+              marker-end="url(#arr2)"
+            />
+
+            <!-- Step 2: Diagnosis -->
+            <rect
+              x="190"
+              y="120"
+              width="130"
+              height="60"
+              rx="8"
+              fill="rgba(139,92,246,0.12)"
+              stroke="rgba(139,92,246,0.4)"
+              stroke-width="1"
+            />
+            <text
+              x="255"
+              y="147"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="13"
+              font-weight="600"
+              fill="#c4b5fd"
+            >
+              Diagnosis
+            </text>
+            <text
+              x="255"
+              y="165"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              Root cause + score
+            </text>
+
+            <!-- Arrow 2→3 -->
+            <line
+              x1="320"
+              y1="150"
+              x2="358"
+              y2="150"
+              stroke="#00d4aa"
+              stroke-width="1.5"
+              marker-end="url(#arr2)"
+            />
+
+            <!-- Step 3: Twin (center, highlighted) -->
+            <rect
+              x="360"
+              y="100"
+              width="160"
+              height="100"
+              rx="10"
+              fill="rgba(0,212,170,0.10)"
+              stroke="rgba(0,212,170,0.5)"
+              stroke-width="1.5"
+            />
+            <text
+              x="440"
+              y="135"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="14"
+              font-weight="700"
+              fill="#00d4aa"
+            >
+              Digital Twin
+            </text>
+            <text
+              x="440"
+              y="155"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="12"
+              fill="#5eead4"
+            >
+              Simulate proposed fix
+            </text>
+            <text
+              x="440"
+              y="173"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              Score confidence %
+            </text>
+
+            <!-- Arrow 3→4 (high confidence) -->
+            <line
+              x1="520"
+              y1="130"
+              x2="578"
+              y2="110"
+              stroke="#00d4aa"
+              stroke-width="1.5"
+              marker-end="url(#arr2)"
+            />
+            <text
+              x="548"
+              y="118"
+              font-family="'JetBrains Mono', monospace"
+              font-size="10"
+              fill="#00d4aa"
+            >
+              ≥85%
+            </text>
+
+            <!-- Step 4a: Apply Fix -->
+            <rect
+              x="580"
+              y="80"
+              width="130"
+              height="60"
+              rx="8"
+              fill="rgba(16,185,129,0.12)"
+              stroke="rgba(16,185,129,0.4)"
+              stroke-width="1"
+            />
+            <text
+              x="645"
+              y="107"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="13"
+              font-weight="600"
+              fill="#6ee7b7"
+            >
+              Apply Fix
+            </text>
+            <text
+              x="645"
+              y="125"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              + log + verify
+            </text>
+
+            <!-- Arrow 3→4b (low confidence) -->
+            <line
+              x1="520"
+              y1="175"
+              x2="578"
+              y2="195"
+              stroke="#f05252"
+              stroke-width="1.5"
+              marker-end="url(#arr-red)"
+            />
+            <text
+              x="548"
+              y="195"
+              font-family="'JetBrains Mono', monospace"
+              font-size="10"
+              fill="#f05252"
+            >
+              &lt;85%
+            </text>
+
+            <!-- Step 4b: Human Review -->
+            <rect
+              x="580"
+              y="175"
+              width="130"
+              height="60"
+              rx="8"
+              fill="rgba(245,166,35,0.10)"
+              stroke="rgba(245,166,35,0.4)"
+              stroke-width="1"
+            />
+            <text
+              x="645"
+              y="202"
+              text-anchor="middle"
+              font-family="'Syne', sans-serif"
+              font-size="13"
+              font-weight="600"
+              fill="#fcd34d"
+            >
+              Alert Human
+            </text>
+            <text
+              x="645"
+              y="220"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              Runbook + context
+            </text>
+
+            <!-- Feedback arrow from Apply Fix back to Live Cluster -->
+            <path
+              d="M645 80 L645 50 L85 50 L85 120"
+              fill="none"
+              stroke="#556070"
+              stroke-width="1"
+              stroke-dasharray="4 3"
+              marker-end="url(#arr2)"
+            />
+            <text
+              x="365"
+              y="42"
+              text-anchor="middle"
+              font-family="'JetBrains Mono', monospace"
+              font-size="10"
+              fill="#556070"
+            >
+              Outcome recorded → improves future predictions
+            </text>
+
+            <!-- Labels -->
+            <text
+              x="390"
+              y="280"
+              text-anchor="middle"
+              font-family="'DM Sans', sans-serif"
+              font-size="12"
+              fill="#556070"
+            >
+              The confidence threshold (default 85%) is configurable per action
+              type and environment
+            </text>
+          </svg>
+        </div>
+
+        <p>
+          This loop is what makes Healios trustworthy. The confidence threshold
+          starts conservative (85%) and can be loosened as the system proves
+          itself on each team's specific environment. Every action taken — and
+          every action blocked — feeds the learning loop.
+        </p>
+      </div>
+
+      <hr />
+
+      <!-- CLOUDEVENTS -->
+      <div class="section" id="cloudevents">
+        <div class="section-label">05 — Streaming Standard</div>
+        <h2>CloudEvents: The Enterprise Integration Decision</h2>
+
+        <p>
+          The original plan defined a custom
+          <code
+            style="
+              font-family: &quot;JetBrains Mono&quot;, monospace;
+              font-size: 13px;
+              background: var(--bg3);
+              padding: 2px 6px;
+              border-radius: 4px;
+              color: var(--teal);
+            "
+            >IncidentEvent</code
+          >
+          and
+          <code
+            style="
+              font-family: &quot;JetBrains Mono&quot;, monospace;
+              font-size: 13px;
+              background: var(--bg3);
+              padding: 2px 6px;
+              border-radius: 4px;
+              color: var(--teal);
+            "
+            >MetricSnapshot</code
+          >
+          JSON schema. That works for a prototype. It kills you in enterprise
+          sales. Every enterprise already has an event bus — Kafka, RabbitMQ,
+          AWS SNS, Knative — and their platform team will not install a tool
+          that requires them to restructure their event pipelines around your
+          custom format.
+        </p>
+
+        <p>
+          The fix is to adopt the
+          <strong style="color: var(--text)">CloudEvents specification</strong>
+          (a CNCF standard) as the envelope for every telemetry payload Healios
+          produces or consumes, from Day 1. This costs almost nothing to
+          implement up front and unlocks enterprise integrations that would
+          otherwise require weeks of custom work.
+        </p>
+
+        <div class="card-grid card-grid-2" style="margin-top: 24px">
+          <div class="card" style="border-color: rgba(0, 212, 170, 0.2)">
+            <h3>What CloudEvents Gives You</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Plug-and-play with Kafka, RabbitMQ, Azure EventHub, AWS
+                EventBridge, Knative
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Enterprise teams can route Healios events into their existing
+                pipelines immediately
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Standardised metadata: source, subject, type, time — no custom
+                parsing needed
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Works over HTTP, gRPC, AMQP, MQTT, Kafka transports natively
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Signals that Healios is CNCF-aligned — crucial signal for
+                infrastructure buyers
+              </div>
+            </div>
+          </div>
+          <div class="card" style="border-color: rgba(240, 82, 82, 0.2)">
+            <h3>What Happens Without It</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box"></div>
+                Every enterprise integration is a custom 2–4 week project
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Platform teams reject the tool before evaluating it on merit
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Cannot participate in CNCF ecosystem (Knative Eventing, Argo
+                Events)
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Retrofitting after v1.0 requires breaking changes to every
+                consumer
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Harder to open source — contributors expect standard event
+                formats
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 28px; margin-bottom: 14px">
+          What a Healios CloudEvent Looks Like
+        </h3>
+        <p>
+          Every event emitted by Healios — whether a detected anomaly, a
+          simulation result, or an applied action — follows this envelope:
+        </p>
+
+        <div class="code-block">
+          <span class="cm"
+            >// OOMKill detection event, wrapped in CloudEvents spec</span
+          >
+          {
+          <span class="kw">"specversion"</span>: <span class="str">"1.0"</span>,
+          <span class="kw">"id"</span>:
+          <span class="str">"7f3a9b21-e4c2-48d1-b9f0-1234abcd5678"</span>,
+          <span class="kw">"source"</span>:
+          <span class="str">"healios/clusters/production-eu-west"</span>,
+          <span class="kw">"type"</span>:
+          <span class="str">"io.healios.incident.detected"</span>,
+          <span class="cm">// typed namespace</span>
+          <span class="kw">"subject"</span>:
+          <span class="str">"namespaces/payments/pods/payment-svc-3"</span>,
+          <span class="kw">"time"</span>:
+          <span class="str">"2026-03-21T14:32:01Z"</span>,
+          <span class="kw">"datacontenttype"</span>:
+          <span class="str">"application/json"</span>,
+          <span class="kw">"data"</span>: { <span class="kw">"scenario"</span>:
+          <span class="str">"OOMKilled"</span>,
+          <span class="kw">"severity"</span>: <span class="str">"high"</span>,
+          <span class="kw">"memUsageMiB"</span>: 847,
+          <span class="kw">"memLimitMiB"</span>: 512,
+          <span class="kw">"restartCount"</span>: 3,
+          <span class="kw">"confidenceScore"</span>: 0.94,
+          <span class="kw">"proposedAction"</span>:
+          <span class="str">"increase-mem-limit"</span>,
+          <span class="kw">"simulationId"</span>:
+          <span class="str">"sim_8a3f..."</span>
+          } }
+        </div>
+
+        <h3 style="margin-top: 24px; margin-bottom: 14px">
+          Healios Event Type Namespace
+        </h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Event Type</th>
+              <th>Triggered When</th>
+              <th>Consumer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>io.healios.incident.detected</td>
+              <td>Anomaly / failure detected in cluster</td>
+              <td>Diagnosis engine, alert router</td>
+            </tr>
+            <tr>
+              <td>io.healios.simulation.completed</td>
+              <td>Digital Twin finishes scoring a proposed fix</td>
+              <td>Decision engine, dashboard</td>
+            </tr>
+            <tr>
+              <td>io.healios.action.applied</td>
+              <td>A K8s action is executed</td>
+              <td>Audit log, rollback tracker</td>
+            </tr>
+            <tr>
+              <td>io.healios.action.blocked</td>
+              <td>Guardrail prevents an action</td>
+              <td>Audit log, human alert</td>
+            </tr>
+            <tr>
+              <td>io.healios.prediction.emitted</td>
+              <td>TTF score generated for a service</td>
+              <td>Dashboard, alert router</td>
+            </tr>
+            <tr>
+              <td>io.healios.rollback.triggered</td>
+              <td>A previous action is reversed</td>
+              <td>Audit log, state sync</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout" style="margin-top: 20px">
+          <strong>Implementation note:</strong> The Go SDK for CloudEvents
+          (<code
+            style="
+              font-family: &quot;JetBrains Mono&quot;, monospace;
+              font-size: 12px;
+            "
+            >cloudevents/sdk-go</code
+          >) is one import away. Wrap your existing event structs in the CE
+          envelope in Week 1. The marginal cost is ~2 hours. The downstream
+          benefit is measured in enterprise deals that don't stall in
+          procurement.
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- MVP -->
+      <div class="section" id="mvp">
+        <div class="section-label">06 — Phase 1</div>
+        <h2>MVP Specification</h2>
+
+        <p>
+          The MVP's single goal: prove the closed loop works end-to-end on
+          <em>one failure type</em>. Choose <strong>OOMKilled pods</strong> —
+          they're common, well-understood, and the fix is testable.
+        </p>
+
+        <div class="flow-diagram">
+          <div class="flow-node accent">
+            <div class="flow-node-label">Detect</div>
+            <div class="flow-node-sub">OOMKill event</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="flow-node-label">Diagnose</div>
+            <div class="flow-node-sub">Memory trend</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="flow-node-label">Simulate</div>
+            <div class="flow-node-sub">+30% mem limit</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">
+            <div class="flow-node-label">Decide</div>
+            <div class="flow-node-sub">Score + guardrail</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node accent">
+            <div class="flow-node-label">Act</div>
+            <div class="flow-node-sub">Patch + verify</div>
+          </div>
+        </div>
+
+        <div class="card-grid card-grid-2" style="margin-top: 24px">
+          <div>
+            <h3>What Gets Built in MVP</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Prometheus + K8s Events scraper
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                EventHub ingestion pipeline
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Rule engine (OOMKill, CrashLoopBackOff)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Python simulation (replay + confidence)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                K8s action executor (patch resource limits)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Dry-run mode (logs "would do X")
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Hard guardrails state machine
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Basic web dashboard (action log)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Rollback capability
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Slack/email alert integration
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3>What Does NOT Get Built in MVP</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box"></div>
+                eBPF / Pixie / Cilium
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                LLM agents or RAG
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                vCluster / KubeTwin
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Service mesh (Istio / Linkerd)
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Multi-cluster support
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                ML prediction model (LSTM)
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Cost optimization features
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                Advanced UI with simulation viewer
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px">
+          <h3>MVP Failure Scenarios (3 to start)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Detection Signal</th>
+                <th>Simulated Fix</th>
+                <th>Guardrail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>OOMKilled Pod</td>
+                <td>K8s event: OOMKilled + memory spike > 90%</td>
+                <td>Increase memory limit by 25–30%; test in twin</td>
+                <td>Never exceed node capacity; max 2 patches per hour</td>
+              </tr>
+              <tr>
+                <td>CrashLoopBackOff</td>
+                <td>Restart count > 3 in 5 min window</td>
+                <td>Fetch last logs → identify probe/startup cause → adjust</td>
+                <td>
+                  Never restart more than 3 times autonomously; escalate to
+                  human
+                </td>
+              </tr>
+              <tr>
+                <td>High CPU throttling</td>
+                <td>CPU throttle % > 80% for 10+ minutes</td>
+                <td>Increase CPU limit by 20%; recheck after 5 min</td>
+                <td>
+                  Never increase above node CPU total; require confidence ≥ 90%
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn" style="margin-top: 20px">
+          <strong>The Dry-Run Rule:</strong> For the first 2 weeks in any new
+          cluster, Healios runs in observation-only mode. It logs exactly what
+          it would do and why — but applies nothing. This builds the ops team's
+          trust before the system ever touches production.
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- ROADMAP -->
+      <div class="section" id="roadmap">
+        <div class="section-label">07 — Roadmap</div>
+        <h2>Phased Roadmap</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div
+              class="timeline-dot"
+              style="
+                background: var(--blue-dim);
+                border: 2px solid var(--blue);
+                color: var(--blue);
+              "
+            >
+              1
+            </div>
+            <div class="phase-header">
+              <h3>Phase 1 — Closed Loop MVP</h3>
+              <span class="badge badge-blue">Weeks 1–6</span>
+              <span class="badge badge-teal">Build Now</span>
+            </div>
+            <div class="phase-body">
+              <p style="font-size: 14px">
+                Prove the end-to-end loop. One failure type. Dry-run first. No
+                ML, no LLM.
+              </p>
+              <div class="phase-items">
+                <div class="phase-item">
+                  Telemetry ingestion pipeline (Prometheus + K8s Events →
+                  EventHub)
+                </div>
+                <div class="phase-item">
+                  Rule engine with hard guardrails for OOMKill, CrashLoop, CPU
+                  throttle
+                </div>
+                <div class="phase-item">
+                  Python simulation: deterministic replay of historical
+                  scenarios
+                </div>
+                <div class="phase-item">
+                  Kubernetes action executor using client-go or Operator SDK
+                </div>
+                <div class="phase-item">
+                  Dry-run observation mode + full audit log
+                </div>
+                <div class="phase-item">
+                  Basic React dashboard: cluster health, action feed, incident
+                  log
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div
+              class="timeline-dot"
+              style="
+                background: var(--purple-dim);
+                border: 2px solid var(--purple);
+                color: var(--purple);
+              "
+            >
+              2
+            </div>
+            <div class="phase-header">
+              <h3>Phase 2 — Prediction Layer</h3>
+              <span class="badge badge-purple">Weeks 7–16</span>
+              <span class="badge badge-amber">Next Up</span>
+            </div>
+            <div class="phase-body">
+              <p style="font-size: 14px">
+                Add time-to-failure scoring. Move from reactive to predictive.
+              </p>
+              <div class="phase-items">
+                <div class="phase-item">
+                  Time-series anomaly detection (Prophet or LSTM on resource
+                  metrics)
+                </div>
+                <div class="phase-item">
+                  Time-to-failure (TTF) score per service: "OOM in ~18 min"
+                </div>
+                <div class="phase-item">
+                  Enriched simulation: weight predictions in confidence score
+                </div>
+                <div class="phase-item">
+                  Alert + recommend mode: surface likely future failures with
+                  fix options
+                </div>
+                <div class="phase-item">
+                  Historical incident replay engine for simulation testing
+                </div>
+                <div class="phase-item">
+                  Dashboard V2: prediction charts, TTF indicators per pod
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div
+              class="timeline-dot"
+              style="
+                background: var(--teal-dim);
+                border: 2px solid var(--teal);
+                color: var(--teal);
+              "
+            >
+              3
+            </div>
+            <div class="phase-header">
+              <h3>Phase 3 — Digital Twin (Full)</h3>
+              <span class="badge badge-teal">Month 4–6</span>
+              <span class="badge badge-amber">Core Innovation</span>
+            </div>
+            <div class="phase-body">
+              <p style="font-size: 14px">
+                Replace the Python replay engine with a real cluster state graph
+                model.
+              </p>
+              <div class="phase-items">
+                <div class="phase-item">
+                  Live cluster state model: graph of services, dependencies,
+                  resources
+                </div>
+                <div class="phase-item">
+                  Action simulation against the state graph (not just historical
+                  replay)
+                </div>
+                <div class="phase-item">
+                  Cascade analysis: does fixing A break B? (dependency graph
+                  traversal)
+                </div>
+                <div class="phase-item">
+                  Confidence V2: multi-factor score (historical + model +
+                  dependency risk)
+                </div>
+                <div class="phase-item">
+                  Rollback graph: every action logged with full reversal path
+                </div>
+                <div class="phase-item">
+                  Simulation viewer UI: show exactly what would change before it
+                  does
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div
+              class="timeline-dot"
+              style="
+                background: var(--amber-dim);
+                border: 2px solid var(--amber);
+                color: var(--amber);
+              "
+            >
+              4
+            </div>
+            <div class="phase-header">
+              <h3>Phase 4 — Intelligence Layer</h3>
+              <span class="badge badge-amber">Month 6–12</span>
+            </div>
+            <div class="phase-body">
+              <p style="font-size: 14px">
+                Add LLM as assistant (not decision-maker). Add vCluster
+                simulation fidelity.
+              </p>
+              <div class="phase-items">
+                <div class="phase-item">
+                  LLM integration for runbook retrieval, explanation generation,
+                  post-incident summaries
+                </div>
+                <div class="phase-item">
+                  Natural language interface: "Why did Healios restart the
+                  payment service?"
+                </div>
+                <div class="phase-item">
+                  vCluster / KubeTwin integration for high-fidelity simulation
+                </div>
+                <div class="phase-item">
+                  Multi-cluster awareness: cross-cluster pattern learning
+                </div>
+                <div class="phase-item">
+                  Feedback loop: outcomes of past actions continuously retrain
+                  the prediction model
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div
+              class="timeline-dot"
+              style="
+                background: rgba(240, 82, 82, 0.15);
+                border: 2px solid var(--red);
+                color: var(--red);
+              "
+            >
+              5
+            </div>
+            <div class="phase-header">
+              <h3>Phase 5 — Platform & Scale</h3>
+              <span class="badge badge-red">Month 12–24</span>
+            </div>
+            <div class="phase-body">
+              <p style="font-size: 14px">
+                Become the platform. Open source the core. Layer on SaaS
+                revenue.
+              </p>
+              <div class="phase-items">
+                <div class="phase-item">
+                  eBPF telemetry layer (Pixie-style deep kernel observability)
+                </div>
+                <div class="phase-item">
+                  Service mesh integration (Istio/Linkerd for traffic shaping as
+                  an action type)
+                </div>
+                <div class="phase-item">
+                  Open source the core engine (community trust + distribution)
+                </div>
+                <div class="phase-item">
+                  Managed SaaS tier with enterprise features (SSO, audit
+                  compliance, RBAC)
+                </div>
+                <div class="phase-item">
+                  Marketplace listings: AWS, Azure, GCP
+                </div>
+                <div class="phase-item">
+                  Domain-specific failure models (fintech, ML workloads, data
+                  pipelines)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- BUILD PLAN -->
+      <div class="section" id="build">
+        <div class="section-label">08 — Execution</div>
+        <h2>Build Plan (Phase 1 — 6 Weeks)</h2>
+
+        <div class="week-grid">
+          <div class="week-row">
+            <div class="week-label">Week 1</div>
+            <div class="week-content">
+              <div class="week-title">
+                Infrastructure Foundation + CloudEvents from Day 1
+              </div>
+              <div class="week-tasks">
+                Set up Kind local cluster. Deploy Prometheus + node exporter.
+                Build K8s events watcher using client-go informers. Import
+                <code
+                  style="
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 12px;
+                    background: var(--bg);
+                    padding: 1px 5px;
+                    border-radius: 3px;
+                  "
+                  >cloudevents/sdk-go</code
+                >
+                — wrap every emitted event in the CloudEvents envelope before it
+                touches EventHub. Define the full
+                <code
+                  style="
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 12px;
+                    background: var(--bg);
+                    padding: 1px 5px;
+                    border-radius: 3px;
+                  "
+                  >io.healios.*</code
+                >
+                event type namespace. Write first schemas:
+                <code
+                  style="
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 12px;
+                    background: var(--bg);
+                    padding: 1px 5px;
+                    border-radius: 3px;
+                  "
+                  >incident.detected</code
+                >,
+                <code
+                  style="
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 12px;
+                    background: var(--bg);
+                    padding: 1px 5px;
+                    border-radius: 3px;
+                  "
+                  >action.applied</code
+                >. This is a 2-hour investment that prevents a week of
+                enterprise integration pain later.
+              </div>
+            </div>
+          </div>
+          <div class="week-row">
+            <div class="week-label">Week 2</div>
+            <div class="week-content">
+              <div class="week-title">Rule Engine & State Machine</div>
+              <div class="week-tasks">
+                Implement OOMKill detection rule. Build state machine with 5
+                states: IDLE → MONITORING → INCIDENT → DECIDING → ACTING. Wire
+                in hard guardrails. All outputs go to audit log only (no real
+                actions yet).
+              </div>
+            </div>
+          </div>
+          <div class="week-row">
+            <div class="week-label">Week 3</div>
+            <div class="week-content">
+              <div class="week-title">Python Simulation Engine</div>
+              <div class="week-tasks">
+                Build IncidentReplayer class: loads historical metrics, applies
+                proposed action, measures outcome delta. Define confidence
+                scoring function. Add CrashLoopBackOff rule. Validate against 5
+                manually crafted scenarios.
+              </div>
+            </div>
+          </div>
+          <div class="week-row">
+            <div class="week-label">Week 4</div>
+            <div class="week-content">
+              <div class="week-title">Action Executor + Dry-Run Mode</div>
+              <div class="week-tasks">
+                Build Kubernetes action executor (patch deployment resource
+                limits, scale replicas, restart pod). Implement dry-run toggle:
+                when enabled, all actions log "would do X" and skip. Add
+                rollback capability for every applied action.
+              </div>
+            </div>
+          </div>
+          <div class="week-row">
+            <div class="week-label">Week 5</div>
+            <div class="week-content">
+              <div class="week-title">
+                End-to-End Integration + Chaos Testing
+              </div>
+              <div class="week-tasks">
+                Wire all layers together. Deploy Chaos Mesh. Inject OOMKill
+                failures. Verify full loop: detect → simulate → decide → act →
+                verify. Fix all integration bugs. Enable real actions
+                (non-dry-run) on Kind cluster only.
+              </div>
+            </div>
+          </div>
+          <div class="week-row">
+            <div class="week-label">Week 6</div>
+            <div class="week-content">
+              <div class="week-title">Dashboard V1 + Notification Layer</div>
+              <div class="week-tasks">
+                Build React dashboard: cluster health overview, incident feed,
+                action log with confidence scores, dry-run toggle. Add Slack
+                webhook + email notifications. Write operator guide. Deploy to
+                staging cluster.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-top: 20px">
+          <strong>Definition of Done for MVP:</strong> Healios detects an
+          OOMKill on a real staging pod, simulates a memory limit fix, scores it
+          at ≥85% confidence, applies it, verifies the pod stabilises, and logs
+          the full action chain — all within 90 seconds of the first OOMKill
+          event.
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- UI MOCKUP -->
+      <div class="section" id="ui">
+        <div class="section-label">09 — Product</div>
+        <h2>UI / Dashboard Design</h2>
+
+        <p>
+          The dashboard has three modes: <strong>Observe</strong> (dry-run,
+          learning phase), <strong>Assist</strong> (recommends + awaits
+          approval), and <strong>Autonomous</strong> (fully automated).
+          Operators control which mode each cluster runs in.
+        </p>
+
+        <!-- MAIN DASHBOARD MOCKUP -->
+        <div class="mockup-wrap">
+          <div class="mockup-titlebar">
+            <div class="mockup-dots">
+              <div class="mockup-dot dot-red"></div>
+              <div class="mockup-dot dot-yellow"></div>
+              <div class="mockup-dot dot-green"></div>
+            </div>
+            <div class="mockup-url">healios.io/clusters/production-eu-west</div>
+          </div>
+
+          <!-- Top Nav -->
+          <div
+            style="
+              background: var(--bg3);
+              border-bottom: 1px solid var(--border);
+              padding: 10px 20px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            "
+          >
+            <div style="display: flex; gap: 24px; align-items: center">
+              <span
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-weight: 800;
+                  font-size: 16px;
+                  color: var(--teal);
+                "
+                >Healios</span
+              >
+              <span
+                style="font-size: 13px; color: var(--text2); cursor: pointer"
+                >Overview</span
+              >
+              <span
+                style="
+                  font-size: 13px;
+                  color: var(--text);
+                  cursor: pointer;
+                  border-bottom: 2px solid var(--teal);
+                  padding-bottom: 1px;
+                "
+                >Clusters</span
+              >
+              <span
+                style="font-size: 13px; color: var(--text2); cursor: pointer"
+                >Incidents</span
+              >
+              <span
+                style="font-size: 13px; color: var(--text2); cursor: pointer"
+                >Simulations</span
+              >
+              <span
+                style="font-size: 13px; color: var(--text2); cursor: pointer"
+                >Settings</span
+              >
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center">
+              <div
+                style="
+                  background: var(--green-dim);
+                  border: 1px solid rgba(16, 185, 129, 0.3);
+                  border-radius: 100px;
+                  padding: 3px 10px;
+                  font-size: 12px;
+                  color: var(--green);
+                "
+              >
+                ● Autonomous
+              </div>
+              <div
+                style="
+                  width: 28px;
+                  height: 28px;
+                  border-radius: 50%;
+                  background: var(--teal-dim);
+                  border: 1px solid var(--teal);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 11px;
+                  color: var(--teal);
+                "
+              >
+                AK
+              </div>
+            </div>
+          </div>
+
+          <!-- Cluster Header -->
+          <div
+            style="
+              padding: 20px;
+              background: var(--bg2);
+              border-bottom: 1px solid var(--border);
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+            "
+          >
+            <div>
+              <div
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-size: 18px;
+                  font-weight: 700;
+                "
+              >
+                production-eu-west
+              </div>
+              <div
+                style="font-size: 13px; color: var(--text2); margin-top: 4px"
+              >
+                AWS EKS · eu-west-1 · 48 nodes · 312 pods
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <div
+                style="
+                  background: var(--bg3);
+                  border: 1px solid var(--border);
+                  border-radius: 8px;
+                  padding: 8px 14px;
+                  font-size: 13px;
+                  color: var(--text2);
+                  cursor: pointer;
+                "
+              >
+                Simulation Log
+              </div>
+              <div
+                style="
+                  background: var(--teal-dim);
+                  border: 1px solid rgba(0, 212, 170, 0.3);
+                  border-radius: 8px;
+                  padding: 8px 14px;
+                  font-size: 13px;
+                  color: var(--teal);
+                  cursor: pointer;
+                "
+              >
+                Run Simulation
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat Row -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">Cluster Health</div>
+              <div class="stat-value stat-green">98.4%</div>
+              <div class="stat-sub">↑ 0.3% from yesterday</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Actions Today</div>
+              <div class="stat-value stat-teal">14</div>
+              <div class="stat-sub">12 auto · 2 manual</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Incidents Prevented</div>
+              <div class="stat-value stat-amber">3</div>
+              <div class="stat-sub">~47 min MTTR saved</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Avg Confidence</div>
+              <div class="stat-value stat-teal">91%</div>
+              <div class="stat-sub">Last 7 days</div>
+            </div>
+          </div>
+
+          <!-- Main Content Area -->
+          <div style="display: grid; grid-template-columns: 1fr 340px; gap: 0">
+            <!-- Left: Incident Feed -->
+            <div style="border-right: 1px solid var(--border); padding: 20px">
+              <div
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-size: 14px;
+                  font-weight: 600;
+                  margin-bottom: 16px;
+                "
+              >
+                Live Incident Feed
+              </div>
+
+              <!-- Incident 1 - Active -->
+              <div
+                style="
+                  background: rgba(0, 212, 170, 0.05);
+                  border: 1px solid rgba(0, 212, 170, 0.2);
+                  border-radius: 10px;
+                  padding: 14px;
+                  margin-bottom: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                  "
+                >
+                  <div>
+                    <div
+                      style="
+                        font-size: 13px;
+                        font-weight: 500;
+                        color: var(--text);
+                      "
+                    >
+                      payment-service / pod-3 — OOMKill
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 3px;
+                      "
+                    >
+                      Memory: 847 MiB / 512 MiB limit · 3 restarts
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      background: var(--green-dim);
+                      border-radius: 100px;
+                      padding: 3px 10px;
+                      font-size: 11px;
+                      color: var(--green);
+                      white-space: nowrap;
+                    "
+                  >
+                    Fixed · 34s
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-top: 10px;
+                    background: var(--bg2);
+                    border-radius: 6px;
+                    padding: 10px;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--teal)">→ Simulated:</span> Increase
+                  mem limit 512→768Mi · Confidence
+                  <span style="color: var(--teal)">94%</span><br />
+                  <span style="color: var(--green)">✓ Applied:</span> kubectl
+                  patch deploy/payment-service ... 2 min ago
+                </div>
+              </div>
+
+              <!-- Incident 2 - Predicting -->
+              <div
+                style="
+                  background: rgba(245, 166, 35, 0.05);
+                  border: 1px solid rgba(245, 166, 35, 0.2);
+                  border-radius: 10px;
+                  padding: 14px;
+                  margin-bottom: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                  "
+                >
+                  <div>
+                    <div
+                      style="
+                        font-size: 13px;
+                        font-weight: 500;
+                        color: var(--text);
+                      "
+                    >
+                      order-worker / pod-1 — OOM Predicted
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 3px;
+                      "
+                    >
+                      Memory trend ↑ 4.2 MiB/min · TTF ~18 min
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      background: var(--amber-dim);
+                      border-radius: 100px;
+                      padding: 3px 10px;
+                      font-size: 11px;
+                      color: var(--amber);
+                      white-space: nowrap;
+                    "
+                  >
+                    Predicting
+                  </div>
+                </div>
+                <div style="margin-top: 10px; display: flex; gap: 8px">
+                  <div
+                    style="
+                      background: var(--bg2);
+                      border: 1px solid var(--border);
+                      border-radius: 6px;
+                      padding: 6px 12px;
+                      font-size: 12px;
+                      color: var(--text2);
+                      cursor: pointer;
+                    "
+                  >
+                    View Simulation
+                  </div>
+                  <div
+                    style="
+                      background: var(--teal-dim);
+                      border: 1px solid rgba(0, 212, 170, 0.2);
+                      border-radius: 6px;
+                      padding: 6px 12px;
+                      font-size: 12px;
+                      color: var(--teal);
+                      cursor: pointer;
+                    "
+                  >
+                    Apply Fix Now
+                  </div>
+                </div>
+              </div>
+
+              <!-- Incident 3 - Needs review -->
+              <div
+                style="
+                  background: rgba(240, 82, 82, 0.04);
+                  border: 1px solid rgba(240, 82, 82, 0.2);
+                  border-radius: 10px;
+                  padding: 14px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                  "
+                >
+                  <div>
+                    <div
+                      style="
+                        font-size: 13px;
+                        font-weight: 500;
+                        color: var(--text);
+                      "
+                    >
+                      auth-service / pod-5 — CrashLoopBackOff
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 3px;
+                      "
+                    >
+                      Confidence 61% · Cause unclear · Human review needed
+                    </div>
+                  </div>
+                  <div
+                    style="
+                      background: var(--red-dim);
+                      border-radius: 100px;
+                      padding: 3px 10px;
+                      font-size: 11px;
+                      color: var(--red);
+                      white-space: nowrap;
+                    "
+                  >
+                    Needs Review
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-top: 10px;
+                    background: var(--bg2);
+                    border-radius: 6px;
+                    padding: 10px;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 11px;
+                    color: var(--text2);
+                  "
+                >
+                  <span style="color: var(--red)"
+                    >⚠ Low confidence — 3 possible causes identified</span
+                  ><br />
+                  <span style="color: var(--text3)"
+                    >Healios recommends human investigation. Runbook
+                    attached.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Simulation Panel -->
+            <div style="padding: 20px">
+              <div
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-size: 14px;
+                  font-weight: 600;
+                  margin-bottom: 16px;
+                "
+              >
+                Simulation Panel
+              </div>
+
+              <div
+                style="
+                  background: var(--bg3);
+                  border: 1px solid rgba(0, 212, 170, 0.2);
+                  border-radius: 10px;
+                  padding: 14px;
+                  margin-bottom: 14px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    color: var(--teal);
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 10px;
+                  "
+                >
+                  Last Simulation
+                </div>
+                <div
+                  style="
+                    font-size: 13px;
+                    color: var(--text);
+                    margin-bottom: 6px;
+                  "
+                >
+                  payment-service mem +50%
+                </div>
+                <div
+                  style="
+                    background: var(--bg2);
+                    border-radius: 6px;
+                    padding: 8px;
+                    margin-bottom: 10px;
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      font-size: 12px;
+                      color: var(--text2);
+                      margin-bottom: 4px;
+                    "
+                  >
+                    <span>Before</span><span>After</span>
+                  </div>
+                  <!-- Confidence bar -->
+                  <div
+                    style="
+                      background: rgba(255, 255, 255, 0.05);
+                      border-radius: 4px;
+                      height: 8px;
+                      position: relative;
+                      overflow: hidden;
+                      margin-bottom: 6px;
+                    "
+                  >
+                    <div
+                      style="
+                        background: var(--teal);
+                        width: 94%;
+                        height: 100%;
+                        border-radius: 4px;
+                      "
+                    ></div>
+                  </div>
+                  <div
+                    style="
+                      font-family: &quot;JetBrains Mono&quot;, monospace;
+                      font-size: 11px;
+                      color: var(--teal);
+                      text-align: right;
+                    "
+                  >
+                    94% confidence
+                  </div>
+                </div>
+                <div style="font-size: 12px; color: var(--text2)">
+                  No cascade risks detected · 0 dependent services affected
+                </div>
+              </div>
+
+              <div
+                style="
+                  background: var(--bg3);
+                  border: 1px solid var(--border);
+                  border-radius: 10px;
+                  padding: 14px;
+                "
+              >
+                <div
+                  style="
+                    font-size: 12px;
+                    color: var(--text3);
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    margin-bottom: 10px;
+                  "
+                >
+                  Action Log (Today)
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <div style="font-size: 12px; color: var(--text2)">
+                    <span style="color: var(--green)">✓</span> payment-service
+                    mem limit ↑ · 94% · 2m ago
+                  </div>
+                  <div style="font-size: 12px; color: var(--text2)">
+                    <span style="color: var(--green)">✓</span> api-gateway scale
+                    3→5 · 89% · 14m ago
+                  </div>
+                  <div style="font-size: 12px; color: var(--text2)">
+                    <span style="color: var(--amber)">⊙</span> db-worker pod
+                    restart · 78% · 41m ago
+                  </div>
+                  <div style="font-size: 12px; color: var(--text2)">
+                    <span style="color: var(--red)">○</span> auth crash → human
+                    review · 61% · 1h ago
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid card-grid-3" style="margin-top: 24px">
+          <div class="card">
+            <h3>Screens to Build</h3>
+            <div style="font-size: 13px; color: var(--text2)">
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Dashboard / Overview
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Cluster Detail View
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Incident Detail + Sim Viewer
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Action History Log
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Guardrail Configuration
+              </div>
+              <div style="padding: 6px 0">Settings / Mode Control</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>UI Tech Stack</h3>
+            <div style="font-size: 13px; color: var(--text2)">
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                React + TypeScript
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Tailwind CSS
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Recharts (metrics graphs)
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                React Query (live data)
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                WebSocket (live feed)
+              </div>
+              <div style="padding: 6px 0">Vite (build tooling)</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Key UX Principles</h3>
+            <div style="font-size: 13px; color: var(--text2)">
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Show confidence % on every action
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                1-click: "What would this do?"
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Always show the "undo" option
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Explain in plain English, not YAML
+              </div>
+              <div
+                style="padding: 6px 0; border-bottom: 1px solid var(--border)"
+              >
+                Dry-run mode is always visible
+              </div>
+              <div style="padding: 6px 0">
+                Zero false urgency — no spam alerts
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- TECH STACK -->
+      <div class="section" id="techstack">
+        <div class="section-label">10 — Engineering</div>
+        <h2>Full Tech Stack</h2>
+
+        <h3 style="margin-bottom: 14px">Telemetry Layer</h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="tech-name">Prometheus</div>
+            <div class="tech-role">Metrics scraping</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">OpenTelemetry</div>
+            <div class="tech-role">Traces + structured logs</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">K8s Events API</div>
+            <div class="tech-role">Pod lifecycle events</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Azure EventHub</div>
+            <div class="tech-role">Event ingestion bus</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px; margin-top: 24px">
+          Event Standard
+          <span
+            class="badge badge-teal"
+            style="vertical-align: middle; margin-left: 6px"
+            >Day 1 Requirement</span
+          >
+        </h3>
+        <div class="tech-grid">
+          <div class="tech-item" style="border-color: rgba(0, 212, 170, 0.3)">
+            <div class="tech-name" style="color: var(--teal)">
+              CloudEvents spec
+            </div>
+            <div class="tech-role">CNCF standard envelope for all events</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">cloudevents/sdk-go</div>
+            <div class="tech-role">Go SDK for wrapping payloads</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">cloudevents/sdk-python</div>
+            <div class="tech-role">Python SDK for ML service events</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Kafka / AMQP / HTTP</div>
+            <div class="tech-role">CloudEvents transport bindings</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px; margin-top: 24px">
+          Backend — Control Plane
+        </h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="tech-name">Go</div>
+            <div class="tech-role">Controller + action executor</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">client-go</div>
+            <div class="tech-role">K8s API interaction</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Operator SDK</div>
+            <div class="tech-role">K8s Operator (Phase 2+)</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">gRPC</div>
+            <div class="tech-role">Internal service comms</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px; margin-top: 24px">
+          Backend — Intelligence Layer
+        </h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="tech-name">Python</div>
+            <div class="tech-role">Simulation + ML models</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Prophet / LSTM</div>
+            <div class="tech-role">Time-to-failure prediction</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">NetworkX</div>
+            <div class="tech-role">Service dependency graph</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">FastAPI</div>
+            <div class="tech-role">ML service HTTP API</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px; margin-top: 24px">Data & Storage</h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="tech-name">TimescaleDB</div>
+            <div class="tech-role">Metrics time-series</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">PostgreSQL</div>
+            <div class="tech-role">Incidents, actions, config</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Redis</div>
+            <div class="tech-role">Live state cache</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">S3 / Blob</div>
+            <div class="tech-role">Simulation snapshots</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom: 14px; margin-top: 24px">
+          Phase 4+ (Advanced)
+        </h3>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <div class="tech-name">vCluster</div>
+            <div class="tech-role">High-fidelity simulation</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Claude / GPT-4</div>
+            <div class="tech-role">Explanation + runbook</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Pixie / eBPF</div>
+            <div class="tech-role">Kernel-level telemetry</div>
+          </div>
+          <div class="tech-item">
+            <div class="tech-name">Istio</div>
+            <div class="tech-role">Traffic shaping actions</div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- CHAOS AS DATA GENERATOR -->
+      <div class="section" id="chaos-data">
+        <div class="section-label">11 — Data Strategy</div>
+        <h2>Chaos Engineering as a Training Data Generator</h2>
+
+        <p>
+          The original plan used Chaos Mesh in Week 5 purely as a testing tool.
+          That's the wrong mental model and it leaves Healios with a critical
+          unsolved problem:
+          <strong style="color: var(--text)">the Cold Start Problem.</strong>
+        </p>
+
+        <div class="callout callout-red">
+          <strong>The Cold Start Problem — why most AIOps ML fails:</strong>
+          Production clusters don't break often enough to train a reliable
+          predictive model. If your cluster has a major incident once a month,
+          you'll have 12 training samples after a year. You cannot build a Phase
+          2 prediction engine on 12 examples. This is the #1 reason AIOps
+          startups ship an ML layer that underperforms rule-based systems and
+          quietly revert to heuristics.
+        </div>
+
+        <p>
+          The solution is to treat chaos engineering as your data factory, not
+          your QA tool. Run a dedicated shadow cluster that continuously injects
+          failures, records every metric, captures every cascading effect, and
+          writes everything to your training database — 24 hours a day, before
+          you have a single real customer.
+        </p>
+
+        <div class="diagram-wrap svg-container" style="margin-top: 28px">
+          <svg
+            width="100%"
+            viewBox="0 0 780 280"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <marker
+                id="arr3"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path
+                  d="M2 1L8 5L2 9"
+                  fill="none"
+                  stroke="#00d4aa"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </marker>
+              <marker
+                id="arr3b"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto-start-reverse"
+              >
+                <path
+                  d="M2 1L8 5L2 9"
+                  fill="none"
+                  stroke="#f5a623"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </marker>
+            </defs>
+
+            <!-- Shadow Cluster box -->
+            <rect
+              x="20"
+              y="40"
+              width="160"
+              height="200"
+              rx="10"
+              fill="rgba(240,82,82,0.06)"
+              stroke="rgba(240,82,82,0.3)"
+              stroke-width="1"
+            />
+            <text
+              x="100"
+              y="68"
+              text-anchor="middle"
+              font-family="'Syne',sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#f87171"
+            >
+              Shadow Cluster
+            </text>
+            <text
+              x="100"
+              y="84"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              Dedicated, disposable
+            </text>
+
+            <rect
+              x="38"
+              y="100"
+              width="124"
+              height="28"
+              rx="5"
+              fill="rgba(240,82,82,0.12)"
+              stroke="rgba(240,82,82,0.25)"
+              stroke-width="0.5"
+            />
+            <text
+              x="100"
+              y="118"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#fca5a5"
+            >
+              LitmusChaos faults
+            </text>
+            <rect
+              x="38"
+              y="138"
+              width="124"
+              height="28"
+              rx="5"
+              fill="rgba(240,82,82,0.12)"
+              stroke="rgba(240,82,82,0.25)"
+              stroke-width="0.5"
+            />
+            <text
+              x="100"
+              y="156"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#fca5a5"
+            >
+              Chaos Mesh faults
+            </text>
+            <rect
+              x="38"
+              y="176"
+              width="124"
+              height="28"
+              rx="5"
+              fill="rgba(240,82,82,0.12)"
+              stroke="rgba(240,82,82,0.25)"
+              stroke-width="0.5"
+            />
+            <text
+              x="100"
+              y="194"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#fca5a5"
+            >
+              1000s runs / day
+            </text>
+
+            <!-- Arrow shadow → recorder -->
+            <line
+              x1="182"
+              y1="140"
+              x2="228"
+              y2="140"
+              stroke="#f05252"
+              stroke-width="1.5"
+              marker-end="url(#arr3b)"
+            />
+            <text
+              x="205"
+              y="133"
+              text-anchor="middle"
+              font-family="'JetBrains Mono',monospace"
+              font-size="10"
+              fill="#556070"
+            >
+              faults
+            </text>
+
+            <!-- Metric Recorder -->
+            <rect
+              x="230"
+              y="90"
+              width="150"
+              height="100"
+              rx="10"
+              fill="rgba(139,92,246,0.08)"
+              stroke="rgba(139,92,246,0.3)"
+              stroke-width="1"
+            />
+            <text
+              x="305"
+              y="120"
+              text-anchor="middle"
+              font-family="'Syne',sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#c4b5fd"
+            >
+              Metric Recorder
+            </text>
+            <text
+              x="305"
+              y="140"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#a78bfa"
+            >
+              Prometheus scrape
+            </text>
+            <text
+              x="305"
+              y="158"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#a78bfa"
+            >
+              every 5 seconds
+            </text>
+            <text
+              x="305"
+              y="176"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              before + during + after
+            </text>
+
+            <!-- Arrow recorder → DB -->
+            <line
+              x1="382"
+              y1="140"
+              x2="428"
+              y2="140"
+              stroke="#00d4aa"
+              stroke-width="1.5"
+              marker-end="url(#arr3)"
+            />
+            <text
+              x="405"
+              y="133"
+              text-anchor="middle"
+              font-family="'JetBrains Mono',monospace"
+              font-size="10"
+              fill="#556070"
+            >
+              labeled rows
+            </text>
+
+            <!-- Training DB -->
+            <rect
+              x="430"
+              y="70"
+              width="160"
+              height="140"
+              rx="10"
+              fill="rgba(0,212,170,0.08)"
+              stroke="rgba(0,212,170,0.35)"
+              stroke-width="1.5"
+            />
+            <text
+              x="510"
+              y="100"
+              text-anchor="middle"
+              font-family="'Syne',sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#00d4aa"
+            >
+              Training DB
+            </text>
+            <text
+              x="510"
+              y="118"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="11"
+              fill="#5eead4"
+            >
+              PostgreSQL / TimescaleDB
+            </text>
+            <rect
+              x="448"
+              y="130"
+              width="124"
+              height="24"
+              rx="4"
+              fill="rgba(0,212,170,0.1)"
+              stroke="rgba(0,212,170,0.2)"
+              stroke-width="0.5"
+            />
+            <text
+              x="510"
+              y="146"
+              text-anchor="middle"
+              font-family="'JetBrains Mono',monospace"
+              font-size="11"
+              fill="#5eead4"
+            >
+              fault_type, metrics[]
+            </text>
+            <rect
+              x="448"
+              y="162"
+              width="124"
+              height="24"
+              rx="4"
+              fill="rgba(0,212,170,0.1)"
+              stroke="rgba(0,212,170,0.2)"
+              stroke-width="0.5"
+            />
+            <text
+              x="510"
+              y="178"
+              text-anchor="middle"
+              font-family="'JetBrains Mono',monospace"
+              font-size="11"
+              fill="#5eead4"
+            >
+              cascade_effects[]
+            </text>
+            <rect
+              x="448"
+              y="194"
+              width="124"
+              height="24"
+              rx="4"
+              fill="rgba(0,212,170,0.1)"
+              stroke="rgba(0,212,170,0.2)"
+              stroke-width="0.5"
+            />
+            <text
+              x="510"
+              y="210"
+              text-anchor="middle"
+              font-family="'JetBrains Mono',monospace"
+              font-size="11"
+              fill="#5eead4"
+            >
+              fix_applied, outcome
+            </text>
+
+            <!-- Arrow DB → ML Training -->
+            <line
+              x1="592"
+              y1="140"
+              x2="638"
+              y2="140"
+              stroke="#00d4aa"
+              stroke-width="1.5"
+              marker-end="url(#arr3)"
+            />
+
+            <!-- ML Training -->
+            <rect
+              x="640"
+              y="90"
+              width="120"
+              height="100"
+              rx="10"
+              fill="rgba(59,130,246,0.08)"
+              stroke="rgba(59,130,246,0.3)"
+              stroke-width="1"
+            />
+            <text
+              x="700"
+              y="120"
+              text-anchor="middle"
+              font-family="'Syne',sans-serif"
+              font-size="13"
+              font-weight="700"
+              fill="#93c5fd"
+            >
+              ML Model
+            </text>
+            <text
+              x="700"
+              y="140"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#60a5fa"
+            >
+              Phase 2
+            </text>
+            <text
+              x="700"
+              y="158"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#60a5fa"
+            >
+              prediction
+            </text>
+            <text
+              x="700"
+              y="176"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="11"
+              fill="#556070"
+            >
+              LSTM / Prophet
+            </text>
+
+            <!-- Scale label -->
+            <text
+              x="390"
+              y="255"
+              text-anchor="middle"
+              font-family="'DM Sans',sans-serif"
+              font-size="12"
+              fill="#556070"
+            >
+              After 30 days of continuous chaos: ~50,000+ labeled failure
+              scenarios in your training DB
+            </text>
+          </svg>
+        </div>
+
+        <div class="card-grid card-grid-2" style="margin-top: 24px">
+          <div>
+            <h3>What Gets Recorded for Every Chaos Run</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Fault type + injection parameters (which pod, which fault,
+                severity)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Full Prometheus time-series: 60s before fault, during fault,
+                120s after
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Cascade map: which other pods were affected and how
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Time-to-detection: how long before Healios sees it
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Fix applied + outcome (pod stable / still failing after fix)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                Confidence score predicted vs actual success rate
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>LitmusChaos Faults to Run from Day 1</h3>
+            <div class="checklist">
+              <div class="check-item">
+                <div class="check-box done"></div>
+                pod-memory-hog (OOMKill generator)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                pod-cpu-hog (throttle generator)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                container-kill (CrashLoop generator)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                pod-network-latency (cascade simulator)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                node-drain (eviction + rescheduling)
+              </div>
+              <div class="check-item">
+                <div class="check-box done"></div>
+                disk-fill (slow degradation pattern)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 28px; margin-bottom: 14px">
+          The Data Flywheel — How Healios Gets Smarter Over Time
+        </h3>
+
+        <div class="diagram-wrap" style="padding: 24px">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0;
+              flex-wrap: wrap;
+            "
+          >
+            <div style="text-align: center; padding: 12px 20px">
+              <div
+                style="
+                  background: var(--teal-dim);
+                  border: 1px solid rgba(0, 212, 170, 0.3);
+                  border-radius: 8px;
+                  padding: 10px 16px;
+                  font-size: 13px;
+                  font-weight: 500;
+                  color: var(--teal);
+                  margin-bottom: 6px;
+                "
+              >
+                Shadow chaos runs
+              </div>
+              <div style="font-size: 11px; color: var(--text3)">
+                1000s / day
+              </div>
+            </div>
+            <div style="font-size: 20px; color: var(--teal); padding: 0 4px">
+              →
+            </div>
+            <div style="text-align: center; padding: 12px 20px">
+              <div
+                style="
+                  background: var(--purple-dim);
+                  border: 1px solid rgba(139, 92, 246, 0.3);
+                  border-radius: 8px;
+                  padding: 10px 16px;
+                  font-size: 13px;
+                  font-weight: 500;
+                  color: var(--purple);
+                  margin-bottom: 6px;
+                "
+              >
+                Labeled training data
+              </div>
+              <div style="font-size: 11px; color: var(--text3)">
+                50k+ rows / month
+              </div>
+            </div>
+            <div style="font-size: 20px; color: var(--teal); padding: 0 4px">
+              →
+            </div>
+            <div style="text-align: center; padding: 12px 20px">
+              <div
+                style="
+                  background: var(--blue-dim);
+                  border: 1px solid rgba(59, 130, 246, 0.3);
+                  border-radius: 8px;
+                  padding: 10px 16px;
+                  font-size: 13px;
+                  font-weight: 500;
+                  color: var(--blue);
+                  margin-bottom: 6px;
+                "
+              >
+                Better ML predictions
+              </div>
+              <div style="font-size: 11px; color: var(--text3)">
+                Higher TTF accuracy
+              </div>
+            </div>
+            <div style="font-size: 20px; color: var(--teal); padding: 0 4px">
+              →
+            </div>
+            <div style="text-align: center; padding: 12px 20px">
+              <div
+                style="
+                  background: var(--green-dim);
+                  border: 1px solid rgba(16, 185, 129, 0.3);
+                  border-radius: 8px;
+                  padding: 10px 16px;
+                  font-size: 13px;
+                  font-weight: 500;
+                  color: var(--green);
+                  margin-bottom: 6px;
+                "
+              >
+                Real production incidents
+              </div>
+              <div style="font-size: 11px; color: var(--text3)">
+                Feed more real data
+              </div>
+            </div>
+            <div style="font-size: 20px; color: var(--teal); padding: 0 4px">
+              →
+            </div>
+            <div style="text-align: center; padding: 12px 20px">
+              <div
+                style="
+                  background: var(--teal-dim);
+                  border: 1px solid rgba(0, 212, 170, 0.3);
+                  border-radius: 8px;
+                  padding: 10px 16px;
+                  font-size: 13px;
+                  font-weight: 500;
+                  color: var(--teal);
+                  margin-bottom: 6px;
+                "
+              >
+                Retrain monthly
+              </div>
+              <div style="font-size: 11px; color: var(--text3)">
+                Compounding moat
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 20px">
+          <strong>The competitive moat this creates:</strong> By the time
+          Healios has its first 10 real customers, it will have trained on
+          millions of synthetic failure scenarios. A competitor starting from
+          scratch will need 2–3 years of production incident data to match the
+          same prediction accuracy. The chaos dataset is not just a training
+          tool — it is a <em>proprietary data asset</em> that compounds over
+          time and becomes harder to replicate.
+        </div>
+
+        <div class="callout callout-warn" style="margin-top: 14px">
+          <strong>When to start the shadow cluster:</strong> Week 3 of Phase 1 —
+          immediately after the rule engine is working. You don't need the ML
+          model to benefit from the data. Start collecting now. The data will be
+          waiting when Phase 2 begins.
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- TEST PLAN -->
+      <div class="section" id="testplan">
+        <div class="section-label">12 — Quality</div>
+        <h2>Test Plan</h2>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Test Type</th>
+              <th>What's Tested</th>
+              <th>Tool</th>
+              <th>Pass Criteria</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Unit</td>
+              <td>
+                Rule engine logic, guardrail conditions, confidence score
+                calculation, state machine transitions
+              </td>
+              <td>pytest (Python) + Go test</td>
+              <td>
+                100% of rules produce correct outputs; all edge cases covered
+              </td>
+            </tr>
+            <tr>
+              <td>Integration</td>
+              <td>
+                Full data pipeline: metrics ingestion → diagnosis → decision →
+                K8s action applied to cluster
+              </td>
+              <td>Kind cluster (local) + test harness</td>
+              <td>End-to-end latency ≤ 90s for OOMKill scenario</td>
+            </tr>
+            <tr>
+              <td>Chaos (Testing)</td>
+              <td>
+                OOMKill, CrashLoop, node failure, network partition, pod
+                eviction, CPU throttle injection — verifying Healios responds
+                correctly
+              </td>
+              <td>Chaos Mesh / LitmusChaos on staging cluster</td>
+              <td>
+                Healios detects + resolves ≥ 90% of injected failures within SLA
+              </td>
+            </tr>
+            <tr>
+              <td>Chaos (Data Gen)</td>
+              <td>
+                Continuous background fault injection on shadow cluster —
+                generates labeled training data for Phase 2 ML model. See
+                <a href="#chaos-data" style="color: var(--teal)"
+                  >Chaos Data Strategy</a
+                >
+                section.
+              </td>
+              <td>
+                LitmusChaos + Prometheus recorder on dedicated shadow cluster
+                (Week 3+)
+              </td>
+              <td>
+                50,000+ labeled failure scenarios in training DB before Phase 2
+                ML work begins
+              </td>
+            </tr>
+            <tr>
+              <td>Simulation Accuracy</td>
+              <td>
+                Does the simulated outcome match the real outcome after fix is
+                applied?
+              </td>
+              <td>
+                Replay historical incidents + compare predicted vs actual state
+              </td>
+              <td>
+                Confidence score calibration: 85%+ confidence → ≥ 90% real
+                success rate
+              </td>
+            </tr>
+            <tr>
+              <td>Safety / Guardrail</td>
+              <td>
+                Does the system correctly refuse destructive actions? Does it
+                never exceed guardrail limits?
+              </td>
+              <td>
+                Adversarial test suite (deliberately construct scenarios that
+                would violate guardrails)
+              </td>
+              <td>
+                Zero guardrail bypasses; 100% of blocked actions logged with
+                reason
+              </td>
+            </tr>
+            <tr>
+              <td>Dry-Run Accuracy</td>
+              <td>
+                Does the dry-run log accurately predict what the real action
+                would have done?
+              </td>
+              <td>
+                A/B test: run same incident in dry-run vs live; compare logs
+              </td>
+              <td>
+                100% match between dry-run prediction and live action for
+                identical inputs
+              </td>
+            </tr>
+            <tr>
+              <td>Load / Stress</td>
+              <td>
+                Can Healios handle 50+ simultaneous incidents? Does the system
+                degrade gracefully?
+              </td>
+              <td>K6 / Locust on the API + parallel chaos injection</td>
+              <td>
+                No false actions triggered under load; queue backpressure
+                handled correctly
+              </td>
+            </tr>
+            <tr>
+              <td>Rollback</td>
+              <td>Can every applied action be cleanly reversed?</td>
+              <td>
+                Apply fix → trigger rollback → verify cluster state matches
+                pre-fix snapshot
+              </td>
+              <td>100% of actions rollback cleanly with zero residual state</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card-grid card-grid-2" style="margin-top: 20px">
+          <div class="callout">
+            <strong>Testing Environments</strong><br />
+            Phase 1: Kind (local) → Phase 2: Staging EKS → Phase 3: Shadow
+            production (read traffic only) → Phase 4: Production dry-run → Phase
+            5: Full production autonomous
+          </div>
+          <div class="callout callout-warn">
+            <strong>Never skip the chaos tests.</strong> A system that only
+            works on clean clusters is not a production system. LitmusChaos has
+            pre-built K8s fault scenarios — run them all before claiming any
+            release is stable.
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- EXPANSION -->
+      <div class="section" id="expansion">
+        <div class="section-label">13 — Growth</div>
+        <h2>Expansion Strategy</h2>
+
+        <p>
+          Once the closed loop works and the MVP has its first real users, here
+          is the sequenced path from tool to platform to industry standard:
+        </p>
+
+        <div class="expand-steps">
+          <div class="expand-step">
+            <div class="expand-num">Step 01</div>
+            <div class="expand-content">
+              <h3>Land 5 Design Partners Before Launch</h3>
+              <p>
+                Before any public launch, get 5 engineering teams using Healios
+                in dry-run mode on their real clusters. Their feedback shapes
+                the product. Their war stories become your case studies.
+                Prioritise fintech and SaaS (highest K8s maturity + highest
+                pain).
+              </p>
+            </div>
+          </div>
+
+          <div class="expand-step">
+            <div class="expand-num">Step 02</div>
+            <div class="expand-content">
+              <h3>Open Source the Core Engine</h3>
+              <p>
+                Release the telemetry ingestion + rule engine + action executor
+                as open source (Apache 2.0). This builds developer trust, drives
+                organic adoption via GitHub stars, surfaces contributors, and is
+                the primary distribution channel in the infra space. Helm +
+                Operator for easy install.
+              </p>
+            </div>
+          </div>
+
+          <div class="expand-step">
+            <div class="expand-num">Step 03</div>
+            <div class="expand-content">
+              <h3>Managed SaaS on Top</h3>
+              <p>
+                Offer Healios Cloud: the open source engine runs in the
+                customer's cluster, but simulation compute, ML models, the web
+                dashboard, SSO, audit compliance reports, and multi-cluster
+                management live in the hosted service. This is your revenue
+                model — Helm deploys for free, enterprise SaaS charges per
+                cluster/node.
+              </p>
+            </div>
+          </div>
+
+          <div class="expand-step">
+            <div class="expand-num">Step 04</div>
+            <div class="expand-content">
+              <h3>Marketplace Listings</h3>
+              <p>
+                List on AWS Marketplace, Azure Marketplace, and GCP Marketplace.
+                Enterprise procurement teams live there. One-click deployment
+                from marketplace to EKS/AKS/GKE removes all friction from the
+                buying process for large org IT buyers.
+              </p>
+            </div>
+          </div>
+
+          <div class="expand-step">
+            <div class="expand-num">Step 05</div>
+            <div class="expand-content">
+              <h3>Vertical Failure Model Packs</h3>
+              <p>
+                Package pre-trained failure models for specific verticals:
+                Fintech Pack (payment latency, fraud scoring timeouts), ML Ops
+                Pack (GPU OOM, training job stalls), Data Engineering Pack
+                (Spark executor failures, Kafka consumer lag). Each pack is a
+                premium add-on that sells based on domain expertise.
+              </p>
+            </div>
+          </div>
+
+          <div class="expand-step">
+            <div class="expand-num">Step 06</div>
+            <div class="expand-content">
+              <h3>Expand Beyond Kubernetes</h3>
+              <p>
+                The 5-layer control architecture (observe → diagnose → simulate
+                → decide → act) works on any stateful system: VM fleets,
+                database clusters, edge devices, ML training infrastructure. The
+                K8s version proves the concept and pays the bills; the platform
+                version is the 10-year vision.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <hr style="margin: 32px 0" />
+
+        <h3>If You Build This Right</h3>
+        <div class="card-grid card-grid-3">
+          <div class="card" style="border-color: rgba(0, 212, 170, 0.2)">
+            <h3 style="color: var(--teal)">Year 1</h3>
+            <p>
+              10–20 design partner clusters. Open source core with 500+ GitHub
+              stars. First paying SaaS customers. Validated: the twin loop works
+              in real production.
+            </p>
+          </div>
+          <div class="card" style="border-color: rgba(139, 92, 246, 0.2)">
+            <h3 style="color: var(--purple)">Year 2</h3>
+            <p>
+              50+ enterprise customers. Multi-cloud support. Marketplace
+              listings live. LLM assistant shipped. The system prevents more
+              incidents than it touches manually.
+            </p>
+          </div>
+          <div class="card" style="border-color: rgba(245, 166, 35, 0.2)">
+            <h3 style="color: var(--amber)">Year 3+</h3>
+            <p>
+              Category leader: "autonomous infrastructure control." Industry
+              conversations shift from "should AI touch production?" to "how do
+              you tune your simulation confidence?"
+            </p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 28px; font-size: 15px">
+          <strong>The one thing to remember:</strong> The market doesn't need
+          smarter alerts. It needs a system that earns the right to act
+          autonomously — by showing its work first. The Digital Twin is the
+          trust mechanism. Everything else is implementation detail. Ship the
+          twin loop. That's the product.
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div
+        style="
+          border-top: 1px solid var(--border);
+          padding-top: 32px;
+          margin-top: 40px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: gap;
+        "
+      >
+        <div>
+          <div
+            style="
+              font-family: &quot;Syne&quot;, sans-serif;
+              font-weight: 800;
+              font-size: 16px;
+              color: var(--teal);
+              margin-bottom: 4px;
+            "
+          >
+            Healios
+          </div>
+          <div style="font-size: 12px; color: var(--text3)">
+            Master Plan v1.1 · March 2026
+          </div>
+        </div>
+        <div style="font-size: 12px; color: var(--text3); text-align: right">
+          Simulate before you act.<br />
+          Infrastructure that heals itself.
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const navItems = document.querySelectorAll(".nav-item");
+      const sections = document.querySelectorAll(".section[id]");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navItems.forEach((item) => {
+                item.classList.remove("active");
+                if (item.getAttribute("href") === "#" + id) {
+                  item.classList.add("active");
+                }
+              });
+            }
+          });
+        },
+        { rootMargin: "-20% 0px -70% 0px" },
+      );
+
+      sections.forEach((s) => observer.observe(s));
+
+      navItems.forEach((item) => {
+        item.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(item.getAttribute("href"));
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>

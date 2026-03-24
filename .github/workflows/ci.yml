@@ -1,0 +1,108 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    lint-and-test-go:
+        name: Go Lint & Test
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-go@v5
+              with:
+                  go-version: "1.25"
+
+            - name: Go vet
+              run: go vet ./...
+
+            - name: Run tests
+              run: go test -race -coverprofile=coverage.out ./...
+
+            - name: Upload coverage
+              uses: actions/upload-artifact@v4
+              with:
+                  name: go-coverage
+                  path: coverage.out
+
+    lint-and-test-python:
+        name: Python Lint & Test
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: simulation
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.13"
+
+            - name: Install dependencies
+              run: pip install ".[dev]"
+
+            - name: Lint with ruff
+              run: ruff check .
+              continue-on-error: true
+
+            - name: Run tests
+              run: pytest --tb=short -q
+
+    build-controller:
+        name: Build Controller Image
+        needs: lint-and-test-go
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Build controller image
+              uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  file: deploy/docker/Dockerfile.controller
+                  push: false
+                  tags: healios/controller:${{ github.sha }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+
+    build-simulation:
+        name: Build Simulation Image
+        needs: lint-and-test-python
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v3
+
+            - name: Build simulation image
+              uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  file: deploy/docker/Dockerfile.simulation
+                  push: false
+                  tags: healios/simulation:${{ github.sha }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+
+    helm-lint:
+        name: Helm Lint
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Install Helm
+              uses: azure/setup-helm@v4
+
+            - name: Lint chart
+              run: helm lint deploy/helm/healios

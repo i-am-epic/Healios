@@ -1,0 +1,49 @@
+# A healthy workload that Healios should NOT touch — verifies no false positives
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaos-healthy
+  namespace: healios-chaos
+  labels:
+    app: chaosapp
+    chaos: healthy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chaosapp
+      chaos: healthy
+  template:
+    metadata:
+      labels:
+        app: chaosapp
+        chaos: healthy
+    spec:
+      containers:
+        - name: chaosapp
+          image: healios/chaosapp:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CHAOS_MODE
+              value: "healthy"
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 50m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5

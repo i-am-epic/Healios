@@ -1,0 +1,93 @@
+# Default values for healios.
+
+replicaCount: 1
+
+controller:
+  image:
+    repository: healios/controller
+    tag: "0.1.0"
+    pullPolicy: IfNotPresent
+  port: 8080
+  metricsPort: 9090
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+simulation:
+  enabled: true
+  image:
+    repository: healios/simulation
+    tag: "0.1.0"
+    pullPolicy: IfNotPresent
+  port: 8100
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# Environment-based configuration (maps to HEALIOS_* env vars)
+config:
+  demoPort: "3000"
+  storageDSN: "sqlite:///data/healios.db"
+  storageRetainDays: "90"
+  metricsEnabled: "true"
+  metricsPort: "9090"
+  metricsPath: "/metrics"
+  rbacEnabled: "false"
+  rbacApprovalRequired: ""
+  rbacApprovalTimeout: "1h"
+  watchResyncPeriod: "5m"
+  watchNamespaces: ""
+  deduplicateWindow: "2m"
+  notifyEnabled: "false"
+  notifyOnHealed: "true"
+  notifyOnBlocked: "true"
+  notifyTTFCriticalMinutes: "30"
+
+# Sensitive values — provide via existing secret or set here
+secrets:
+  create: true
+  # If create=false, specify an existing secret name
+  existingSecret: ""
+  geminiAPIKey: ""
+  rbacTokenSecret: ""
+  slackWebhookURL: ""
+  pagerdutyRoutingKey: ""
+  emailSMTPPassword: ""
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: healios.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+persistence:
+  enabled: true
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  size: 1Gi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

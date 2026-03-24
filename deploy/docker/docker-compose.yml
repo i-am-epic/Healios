@@ -1,0 +1,42 @@
+services:
+  # --- Go controller (the brain) ---
+  controller:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.controller
+    ports:
+      - "8080:8080"
+    environment:
+      HEALIOS_CLUSTER_NAME: local-kind
+      HEALIOS_DRY_RUN: "true"
+      HEALIOS_SIMULATION_URL: http://simulation:8100
+      HEALIOS_LOG_LEVEL: debug
+      HEALIOS_CONFIDENCE_THRESHOLD: "0.85"
+      HEALIOS_MAX_PATCHES_PER_HOUR: "5"
+      HEALIOS_API_PORT: "8080"
+      KUBECONFIG: /root/.kube/config
+    volumes:
+      - ~/.kube:/root/.kube:ro
+    depends_on:
+      - simulation
+    restart: unless-stopped
+
+  # --- Python simulation engine ---
+  simulation:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.simulation
+    ports:
+      - "8100:8100"
+    environment:
+      LOG_LEVEL: debug
+    restart: unless-stopped
+
+  # --- Prometheus (metrics scraping) ---
+  prometheus:
+    image: prom/prometheus:v2.51.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped

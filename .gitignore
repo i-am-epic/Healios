@@ -1,0 +1,76 @@
+# ─── Build artifacts ─────────────
+bin/
+*.exe
+*.test
+coverage.out
+coverage.html
+
+# ─── Go ──────────────────────────
+vendor/
+
+# ─── Python ──────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+simulation/.venv/
+*.egg-info/
+dist/
+.pytest_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# ─── Environment & secrets ──────
+# Never commit real credentials.
+# Keep .env.example in source control instead.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ─── Database / storage ──────────
+*.db
+*.sqlite
+*.sqlite3
+/tmp/
+
+# ─── Kubernetes / kubeconfig ─────
+kubeconfig
+kubeconfig-*
+*.kubeconfig
+.kube/
+
+# ─── Logs ────────────────────────
+*.log
+logs/
+
+# ─── IDE / OS ────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverrideAttribute
+
+# ─── Docker ──────────────────────
+.docker/
+
+# ─── Kind / local cluster ────────
+kind-config-*.yaml
+
+# ─── Helm build output ───────────
+deploy/helm/**/*.tgz
+deploy/helm/**/charts/
+
+# ─── Misc ────────────────────────
+.dist/
+tmp/
+*.bak
+*.orig

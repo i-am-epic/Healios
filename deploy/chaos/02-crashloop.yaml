@@ -1,0 +1,37 @@
+# CrashLoop victim — exits after a few seconds, K8s restarts → CrashLoopBackOff
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaos-crashloop
+  namespace: healios-chaos
+  labels:
+    app: chaosapp
+    chaos: crashloop
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chaosapp
+      chaos: crashloop
+  template:
+    metadata:
+      labels:
+        app: chaosapp
+        chaos: crashloop
+    spec:
+      containers:
+        - name: chaosapp
+          image: healios/chaosapp:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CHAOS_MODE
+              value: "crashloop"
+            - name: CHAOS_DELAY_SEC
+              value: "5"
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 50m
+            limits:
+              memory: 64Mi
+              cpu: 100m

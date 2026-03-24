@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: healios-chaos
+  labels:
+    app: healios-chaos
+    purpose: chaos-testing

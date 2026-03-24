@@ -1,0 +1,17 @@
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /healios-controller ./cmd/controller
+
+FROM alpine:3.21
+RUN apk --no-cache add ca-certificates tzdata
+RUN adduser -D -u 10001 healios
+COPY --from=builder /healios-controller /usr/local/bin/healios-controller
+
+USER healios
+EXPOSE 8080 9090
+ENTRYPOINT ["healios-controller"]

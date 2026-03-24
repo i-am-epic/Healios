@@ -1,0 +1,446 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Healios Controller API",
+    "version": "1.0.0",
+    "description": "Controller API for incidents, actions, runtime settings, and chaos workload orchestration."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Current host"
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string" },
+                    "service": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/ingest": {
+      "post": {
+        "summary": "Ingest external incident",
+        "description": "Injects an incident into the controller pipeline for rules, simulation, and guardrails evaluation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Incident" },
+              "examples": {
+                "oomIncident": {
+                  "summary": "OOM incident",
+                  "value": {
+                    "clusterName": "local-kind",
+                    "namespace": "default",
+                    "podName": "web-7f9c",
+                    "deploymentName": "web",
+                    "type": "OOMKilled",
+                    "severity": "high",
+                    "metrics": {
+                      "memUsageMiB": 620,
+                      "memLimitMiB": 512
+                    },
+                    "message": "synthetic oom incident"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Incident accepted"
+          },
+          "400": {
+            "description": "Invalid request"
+          }
+        }
+      }
+    },
+    "/api/v1/simulation/simulate": {
+      "post": {
+        "summary": "Proxy simulate request to simulation engine",
+        "description": "Forwards request body to the simulation service /api/v1/simulate and returns its response.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" },
+              "examples": {
+                "simulate": {
+                  "value": {
+                    "incidentId": "inc-123",
+                    "incident": {
+                      "id": "inc-123",
+                      "namespace": "default",
+                      "podName": "web-7f9c",
+                      "deploymentName": "web",
+                      "type": "OOMKilled",
+                      "severity": "high",
+                      "detectedAt": "2026-03-22T11:00:00Z",
+                      "metrics": {
+                        "memUsageMiB": 620,
+                        "memLimitMiB": 512
+                      },
+                      "message": "synthetic oom"
+                    },
+                    "action": {
+                      "id": "act-123",
+                      "incidentId": "inc-123",
+                      "type": "increase-mem-limit",
+                      "description": "Increase memory",
+                      "parameters": {
+                        "newLimitMiB": 666
+                      },
+                      "confidenceScore": 0,
+                      "simulationId": "",
+                      "dryRun": true,
+                      "createdAt": "2026-03-22T11:00:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation response from engine"
+          },
+          "502": {
+            "description": "Simulation service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/simulation/predict": {
+      "post": {
+        "summary": "Proxy predict request to simulation engine",
+        "description": "Forwards request body to the simulation service /api/v1/predict and returns its response.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "type": "object" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Prediction response from engine"
+          },
+          "502": {
+            "description": "Simulation service unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "summary": "Get runtime settings",
+        "description": "Returns dashboard-editable runtime settings (rules, guardrails, thresholds, rate limits).",
+        "responses": {
+          "200": {
+            "description": "Current runtime settings",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RuntimeSettings" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update runtime settings",
+        "description": "Updates runtime toggles and thresholds without restarting the controller.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RuntimeSettingsUpdate" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated runtime settings",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RuntimeSettings" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chaos/bootstrap": {
+      "post": {
+        "summary": "Bootstrap chaos workloads",
+        "description": "Creates managed healthy workloads in a namespace so chaos modes can be applied later.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChaosBootstrapRequest" },
+              "examples": {
+                "bootstrap": {
+                  "value": {
+                    "namespace": "healios-chaos",
+                    "count": 5,
+                    "namePrefix": "healios-app"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Workloads created"
+          },
+          "400": {
+            "description": "Dry-run enabled or bad request"
+          }
+        }
+      }
+    },
+    "/api/v1/chaos/apply": {
+      "post": {
+        "summary": "Apply chaos to workloads",
+        "description": "Applies selected chaos modes to target deployments.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChaosApplyRequest" },
+              "examples": {
+                "oomAndCpu": {
+                  "summary": "Apply OOM and CPU chaos",
+                  "value": {
+                    "namespace": "healios-chaos",
+                    "targets": [
+                      { "type": "oom", "count": 2, "memMiB": 512, "delaySeconds": 10 },
+                      { "type": "cpu", "count": 1, "cpuThreads": 6, "delaySeconds": 10 }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Chaos applied"
+          },
+          "400": {
+            "description": "Bad request"
+          }
+        }
+      }
+    },
+    "/api/v1/chaos/reset": {
+      "post": {
+        "summary": "Reset chaos workloads",
+        "description": "Resets one or all managed workloads back to healthy mode.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ChaosResetRequest" },
+              "examples": {
+                "resetAll": {
+                  "value": {
+                    "namespace": "healios-chaos"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Chaos reset"
+          }
+        }
+      }
+    },
+    "/api/v1/chaos/status": {
+      "get": {
+        "summary": "Get chaos workload status",
+        "parameters": [
+          {
+            "name": "namespace",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "healios-chaos" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status list"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Incident": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "clusterName": { "type": "string" },
+          "namespace": { "type": "string" },
+          "podName": { "type": "string" },
+          "containerName": { "type": "string" },
+          "deploymentName": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "OOMKilled",
+              "CrashLoopBackOff",
+              "CPUThrottle",
+              "ImagePullBackOff",
+              "NodeNotReady",
+              "DiskPressure",
+              "ReadinessProbeFail"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high", "critical"]
+          },
+          "detectedAt": { "type": "string", "format": "date-time" },
+          "metrics": { "$ref": "#/components/schemas/MetricSnapshot" },
+          "message": { "type": "string" }
+        },
+        "required": ["namespace", "podName", "type"]
+      },
+      "MetricSnapshot": {
+        "type": "object",
+        "properties": {
+          "cpuUsageMillicores": { "type": "integer" },
+          "cpuLimitMillicores": { "type": "integer" },
+          "cpuThrottlePercent": { "type": "number" },
+          "memUsageMiB": { "type": "integer" },
+          "memLimitMiB": { "type": "integer" },
+          "restartCount": { "type": "integer" },
+          "podPhase": { "type": "string" },
+          "imagePullErrors": { "type": "integer" },
+          "diskUsagePercent": { "type": "number" },
+          "probeFailCount": { "type": "integer" },
+          "nodeCondition": { "type": "string" }
+        }
+      },
+      "ChaosBootstrapRequest": {
+        "type": "object",
+        "properties": {
+          "namespace": { "type": "string" },
+          "count": { "type": "integer", "minimum": 1 },
+          "namePrefix": { "type": "string" },
+          "image": { "type": "string" },
+          "pullPolicy": { "type": "string" }
+        }
+      },
+      "ChaosTarget": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Chaos mode to apply",
+            "enum": [
+              "healthy",
+              "oom",
+              "crashloop",
+              "cpu",
+              "imagepull",
+              "readiness-fail",
+              "config-bad"
+            ]
+          },
+          "count": { "type": "integer", "minimum": 1 },
+          "names": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "delaySeconds": { "type": "integer", "minimum": 1 },
+          "memMiB": { "type": "integer", "minimum": 1 },
+          "cpuThreads": { "type": "integer", "minimum": 1 },
+          "image": { "type": "string" }
+        },
+        "required": ["type"]
+      },
+      "ChaosApplyRequest": {
+        "type": "object",
+        "properties": {
+          "namespace": { "type": "string" },
+          "targets": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ChaosTarget" }
+          }
+        },
+        "required": ["targets"]
+      },
+      "ChaosResetRequest": {
+        "type": "object",
+        "properties": {
+          "namespace": { "type": "string" },
+          "names": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "RuntimeSettings": {
+        "type": "object",
+        "properties": {
+          "autoRemediationEnabled": { "type": "boolean" },
+          "confidenceThreshold": { "type": "number", "minimum": 0, "maximum": 1 },
+          "rateLimitPerHour": { "type": "integer", "minimum": 1 },
+          "simulationFallbackEnabled": { "type": "boolean" },
+          "rules": {
+            "type": "object",
+            "additionalProperties": { "type": "boolean" }
+          },
+          "guardrails": {
+            "type": "object",
+            "additionalProperties": { "type": "boolean" }
+          }
+        }
+      },
+      "RuntimeSettingsUpdate": {
+        "type": "object",
+        "properties": {
+          "autoRemediationEnabled": { "type": "boolean" },
+          "confidenceThreshold": { "type": "number", "minimum": 0, "maximum": 1 },
+          "rateLimitPerHour": { "type": "integer", "minimum": 1 },
+          "simulationFallbackEnabled": { "type": "boolean" },
+          "rules": {
+            "type": "object",
+            "additionalProperties": { "type": "boolean" }
+          },
+          "guardrails": {
+            "type": "object",
+            "additionalProperties": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2048 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HEALIOS TERMINAL</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #000000;
+        --panel: #080c10;
+        --panel2: #0c1117;
+        --border: #1a2332;
+        --border-hi: #2a3a4f;
+        --text: #ff9500;
+        --text2: #7a8a9a;
+        --text3: #3a4a5a;
+        --green: #00d26a;
+        --red: #ff3b3b;
+        --blue: #4a9eff;
+        --yellow: #ffc107;
+        --purple: #b388ff;
+        --cyan: #00e5ff;
+        --orange: #ff9500;
+      }
+      body {
+        font-family:
+          "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+        background: var(--bg);
+        color: var(--text);
+        overflow: hidden;
+        height: 100vh;
+      }
+
+      /* ── Grid Layout ──────────────────────────────────── */
+      .grid {
+        display: grid;
+        grid-template-areas: "ticker ticker ticker" "stats stats stats" "pipe pipe pipe" "agents feed charts" "predict chaos history";
+        grid-template-columns: 340px 1fr 360px;
+        grid-template-rows: 32px auto auto 1fr 220px;
+        gap: 1px;
+        height: 100vh;
+        background: var(--border);
+      }
+
+      /* ── Ticker Bar ───────────────────────────────────── */
+      .ticker {
+        grid-area: ticker;
+        background: #0a0a0a;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        font-size: 11px;
+        gap: 24px;
+        overflow: hidden;
+      }
+      .ticker .brand {
+        color: var(--green);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 2px;
+        flex-shrink: 0;
+      }
+      .ticker .sep {
+        color: var(--border-hi);
+        flex-shrink: 0;
+      }
+      .ticker .item {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .ticker .item .label {
+        color: var(--text2);
+      }
+      .ticker .item .val {
+        font-weight: 600;
+      }
+      .ticker .val.up {
+        color: var(--green);
+      }
+      .ticker .val.down {
+        color: var(--red);
+      }
+      .ticker .val.neutral {
+        color: var(--orange);
+      }
+      .ticker .time {
+        margin-left: auto;
+        color: var(--text2);
+        flex-shrink: 0;
+      }
+
+      /* ── Stats Row ────────────────────────────────────── */
+      .stats-row {
+        grid-area: stats;
+        background: var(--panel);
+        display: flex;
+        gap: 1px;
+        padding: 0;
+      }
+      .stat {
+        flex: 1;
+        padding: 10px 16px;
+        background: var(--panel2);
+        position: relative;
+      }
+      .stat .lbl {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--text2);
+        margin-bottom: 2px;
+      }
+      .stat .num {
+        font-size: 24px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat .num.c-blue {
+        color: var(--blue);
+      }
+      .stat .num.c-green {
+        color: var(--green);
+      }
+      .stat .num.c-red {
+        color: var(--red);
+      }
+      .stat .num.c-purple {
+        color: var(--purple);
+      }
+      .stat .num.c-cyan {
+        color: var(--cyan);
+      }
+      .stat .num.c-yellow {
+        color: var(--yellow);
+      }
+      .stat .bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 2px;
+        transition: width 0.5s;
+      }
+      .stat:nth-child(1) .bar {
+        background: var(--blue);
+      }
+      .stat:nth-child(2) .bar {
+        background: var(--green);
+      }
+      .stat:nth-child(3) .bar {
+        background: var(--red);
+      }
+      .stat:nth-child(4) .bar {
+        background: var(--purple);
+      }
+      .stat:nth-child(5) .bar {
+        background: var(--cyan);
+      }
+      .stat:nth-child(6) .bar {
+        background: var(--yellow);
+      }
+
+      /* ── Pipeline ─────────────────────────────────────── */
+      .pipe-row {
+        grid-area: pipe;
+        background: var(--panel);
+        padding: 8px 16px;
+        display: flex;
+        align-items: center;
+        gap: 0;
+      }
+      .pipe-stage {
+        flex: 1;
+        text-align: center;
+        padding: 10px 4px;
+        border: 1px solid var(--border);
+        background: var(--panel2);
+        transition: all 0.4s;
+        position: relative;
+        cursor: pointer;
+      }
+      .pipe-stage .icn {
+        font-size: 16px;
+      }
+      .pipe-stage .nm {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text2);
+        margin-top: 2px;
+        transition: color 0.4s;
+      }
+      .pipe-stage .det {
+        font-size: 9px;
+        color: var(--text3);
+        margin-top: 2px;
+        min-height: 12px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .pipe-arrow {
+        width: 28px;
+        text-align: center;
+        color: var(--border-hi);
+        font-size: 14px;
+        flex-shrink: 0;
+        transition: color 0.4s;
+      }
+      .pipe-stage.active-detect {
+        border-color: var(--red);
+        box-shadow: 0 0 12px rgba(255, 59, 59, 0.2);
+      }
+      .pipe-stage.active-detect .nm {
+        color: var(--red);
+      }
+      .pipe-stage.active-detect .det {
+        opacity: 1;
+      }
+      .pipe-stage.active-rules {
+        border-color: var(--orange);
+        box-shadow: 0 0 12px rgba(255, 149, 0, 0.2);
+      }
+      .pipe-stage.active-rules .nm {
+        color: var(--orange);
+      }
+      .pipe-stage.active-rules .det {
+        opacity: 1;
+      }
+      .pipe-stage.active-sim {
+        border-color: var(--blue);
+        box-shadow: 0 0 12px rgba(74, 158, 255, 0.2);
+      }
+      .pipe-stage.active-sim .nm {
+        color: var(--blue);
+      }
+      .pipe-stage.active-sim .det {
+        opacity: 1;
+      }
+      .pipe-stage.active-guard {
+        border-color: var(--yellow);
+        box-shadow: 0 0 12px rgba(255, 193, 7, 0.2);
+      }
+      .pipe-stage.active-guard .nm {
+        color: var(--yellow);
+      }
+      .pipe-stage.active-guard .det {
+        opacity: 1;
+      }
+      .pipe-stage.active-guard-fail {
+        border-color: var(--red);
+        box-shadow: 0 0 12px rgba(255, 59, 59, 0.3);
+      }
+      .pipe-stage.active-guard-fail .nm {
+        color: var(--red);
+      }
+      .pipe-stage.active-guard-fail .det {
+        opacity: 1;
+      }
+      .pipe-stage.active-exec {
+        border-color: var(--green);
+        box-shadow: 0 0 12px rgba(0, 210, 106, 0.2);
+      }
+      .pipe-stage.active-exec .nm {
+        color: var(--green);
+      }
+      .pipe-stage.active-exec .det {
+        opacity: 1;
+      }
+      .pipe-stage.active-exec-fail {
+        border-color: var(--red);
+        box-shadow: 0 0 12px rgba(255, 59, 59, 0.2);
+      }
+      .pipe-stage.active-exec-fail .nm {
+        color: var(--red);
+      }
+      .pipe-stage.active-exec-fail .det {
+        opacity: 1;
+      }
+      .pipe-stage.active-predict {
+        border-color: var(--purple);
+        box-shadow: 0 0 12px rgba(179, 136, 255, 0.2);
+      }
+      .pipe-stage.active-predict .nm {
+        color: var(--purple);
+      }
+      .pipe-stage.active-predict .det {
+        opacity: 1;
+      }
+      .pipe-arrow.lit {
+        color: var(--green);
+      }
+      @keyframes stagePulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.85;
+        }
+      }
+      .pipe-stage[class*="active-"] {
+        animation: stagePulse 0.8s ease-in-out;
+      }
+
+      /* ── Panels ───────────────────────────────────────── */
+      .panel {
+        background: var(--panel);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .panel-hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        background: var(--panel2);
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .panel-hdr h3 {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--text2);
+        font-weight: 600;
+      }
+      .panel-hdr .badge {
+        font-size: 9px;
+        padding: 2px 8px;
+        border-radius: 2px;
+        font-weight: 600;
+      }
+      .panel-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 8px 12px;
+      }
+
+      /* ── AI Agents Panel ──────────────────────────────── */
+      .agents-panel {
+        grid-area: agents;
+      }
+      .agent-item {
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(26, 35, 50, 0.5);
+      }
+      .agent-item:last-child {
+        border-bottom: none;
+      }
+      .agent-hdr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .agent-icon {
+        font-size: 14px;
+      }
+      .agent-name {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text2);
+      }
+      .agent-status {
+        margin-left: auto;
+        font-size: 9px;
+        padding: 1px 6px;
+        border-radius: 2px;
+      }
+      .agent-status.pending {
+        color: var(--text3);
+        border: 1px solid var(--text3);
+      }
+      .agent-status.thinking {
+        color: var(--cyan);
+        border: 1px solid var(--cyan);
+        animation: blink 1s infinite;
+      }
+      .agent-status.done {
+        color: var(--green);
+        border: 1px solid var(--green);
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+      .agent-text {
+        font-size: 11px;
+        color: var(--text2);
+        line-height: 1.5;
+        max-height: 60px;
+        overflow: hidden;
+      }
+      .agent-text.typing::after {
+        content: "_";
+        animation: cursor 0.6s infinite;
+      }
+      @keyframes cursor {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .agent-model {
+        font-size: 9px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+
+      /* ── Feed Panel ───────────────────────────────────── */
+      .feed-panel {
+        grid-area: feed;
+      }
+      .feed-item {
+        display: flex;
+        gap: 8px;
+        padding: 5px 0;
+        border-bottom: 1px solid rgba(26, 35, 50, 0.3);
+        animation: fadeIn 0.3s;
+      }
+      .feed-item .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+      .feed-item .tm {
+        font-size: 10px;
+        color: var(--text3);
+        min-width: 52px;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .feed-item .msg {
+        font-size: 11px;
+        color: var(--text2);
+        line-height: 1.4;
+      }
+      .feed-item .msg strong {
+        color: var(--text);
+      }
+      .feed-item .msg code {
+        color: var(--cyan);
+        font-size: 10px;
+      }
+      .feed-item[style*="cursor"]:hover {
+        background: rgba(42, 58, 79, 0.3);
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── Charts Panel ─────────────────────────────────── */
+      .charts-panel {
+        grid-area: charts;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--border);
+      }
+      .chart-box {
+        background: var(--panel);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .chart-box canvas {
+        flex: 1;
+        width: 100%;
+      }
+
+      /* ── Chaos Panel ──────────────────────────────────── */
+      .chaos-panel {
+        grid-area: chaos;
+      }
+      .chaos-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .chaos-btn {
+        padding: 12px 6px;
+        border: 1px solid var(--border);
+        background: var(--panel2);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .chaos-btn:hover {
+        border-color: var(--text2);
+        background: var(--border);
+      }
+      .chaos-btn:active {
+        transform: scale(0.97);
+      }
+      .chaos-btn .emoji {
+        font-size: 20px;
+      }
+      .chaos-btn.oom:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .chaos-btn.crash:hover {
+        border-color: var(--yellow);
+        color: var(--yellow);
+      }
+      .chaos-btn.cpu:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .chaos-btn.imgpull:hover {
+        border-color: #ff6b9d;
+        color: #ff6b9d;
+      }
+      .chaos-btn.node:hover {
+        border-color: #ff8c42;
+        color: #ff8c42;
+      }
+      .chaos-btn.disk:hover {
+        border-color: #a78bfa;
+        color: #a78bfa;
+      }
+      .chaos-btn.probe:hover {
+        border-color: #2dd4bf;
+        color: #2dd4bf;
+      }
+      .chaos-btn.rnd:hover {
+        border-color: var(--purple);
+        color: var(--purple);
+      }
+      .demo-toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 10px;
+        color: var(--text2);
+      }
+      .toggle {
+        position: relative;
+        width: 36px;
+        height: 18px;
+        cursor: pointer;
+      }
+      .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .toggle .sl {
+        position: absolute;
+        inset: 0;
+        background: var(--border);
+        border-radius: 9px;
+        transition: 0.3s;
+      }
+      .toggle .sl::before {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        left: 2px;
+        bottom: 2px;
+        background: var(--text2);
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+      .toggle input:checked + .sl {
+        background: var(--green);
+      }
+      .toggle input:checked + .sl::before {
+        transform: translateX(18px);
+        background: #fff;
+      }
+
+      /* ── History Panel ────────────────────────────────── */
+      .history-panel {
+        grid-area: history;
+      }
+      .hist-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+      .hist-table th {
+        text-align: left;
+        padding: 5px 8px;
+        color: var(--text3);
+        font-weight: 500;
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hist-table td {
+        padding: 5px 8px;
+        border-bottom: 1px solid rgba(26, 35, 50, 0.3);
+        color: var(--text2);
+      }
+      .hist-table tr {
+        animation: fadeIn 0.3s;
+      }
+      .badge-heal {
+        color: var(--green);
+        border: 1px solid var(--green);
+        padding: 1px 6px;
+        font-size: 9px;
+        font-weight: 600;
+      }
+      .badge-block {
+        color: var(--red);
+        border: 1px solid var(--red);
+        padding: 1px 6px;
+        font-size: 9px;
+        font-weight: 600;
+      }
+
+      /* ── Prediction Panel ──────────────────────────────── */
+      .predict-panel {
+        grid-area: predict;
+      }
+      .predict-grid {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .pred-card {
+        background: var(--panel2);
+        border: 1px solid var(--border);
+        padding: 8px 12px;
+        min-width: 200px;
+        flex: 1;
+        animation: fadeIn 0.3s;
+      }
+      .pred-card .pred-hdr {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+      .pred-card .pred-type {
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .pred-card .pred-sev {
+        font-size: 9px;
+        padding: 1px 6px;
+        border-radius: 2px;
+        font-weight: 600;
+      }
+      .pred-card .pred-sev.crit {
+        color: var(--red);
+        border: 1px solid var(--red);
+      }
+      .pred-card .pred-sev.high {
+        color: var(--yellow);
+        border: 1px solid var(--yellow);
+      }
+      .pred-card .pred-sev.med {
+        color: var(--blue);
+        border: 1px solid var(--blue);
+      }
+      .pred-card .pred-ttf {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--purple);
+        margin: 4px 0;
+      }
+      .pred-card .pred-detail {
+        font-size: 10px;
+        color: var(--text2);
+        line-height: 1.4;
+      }
+      .pred-card .pred-bar {
+        height: 3px;
+        background: var(--border);
+        margin-top: 6px;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .pred-card .pred-bar-fill {
+        height: 100%;
+        border-radius: 2px;
+        transition: width 0.5s;
+      }
+      .pred-empty {
+        color: var(--text3);
+        font-size: 11px;
+        text-align: center;
+        padding: 12px;
+      }
+
+      /* ── Detail Modal ──────────────────────────────────── */
+      .detail-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .detail-overlay.show {
+        display: flex;
+      }
+      .detail-modal {
+        background: var(--panel);
+        border: 1px solid var(--border-hi);
+        max-width: 560px;
+        width: 90%;
+        max-height: 70vh;
+        overflow-y: auto;
+        animation: fadeIn 0.2s;
+      }
+      .detail-modal-hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: var(--panel2);
+        border-bottom: 1px solid var(--border);
+      }
+      .detail-modal-hdr h4 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text);
+      }
+      .detail-modal-close {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--text2);
+        font-family: inherit;
+        font-size: 14px;
+        cursor: pointer;
+        padding: 2px 8px;
+        line-height: 1;
+      }
+      .detail-modal-close:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .detail-modal-body {
+        padding: 16px;
+      }
+      .detail-row {
+        display: flex;
+        gap: 8px;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(26, 35, 50, 0.3);
+        font-size: 11px;
+      }
+      .detail-row .dl {
+        color: var(--text3);
+        min-width: 100px;
+        text-transform: uppercase;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+        padding-top: 2px;
+      }
+      .detail-row .dv {
+        color: var(--text2);
+        flex: 1;
+        word-break: break-word;
+      }
+      .detail-row .dv strong {
+        color: var(--text);
+      }
+      .detail-row .dv code {
+        color: var(--cyan);
+        font-size: 10px;
+      }
+
+      /* scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--border-hi);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <!-- Ticker -->
+      <div class="ticker">
+        <span class="brand">HEALIOS</span>
+        <span class="sep">│</span>
+        <span class="item"
+          ><span class="label">INCIDENTS</span>
+          <span class="val neutral" id="tkInc">0</span></span
+        >
+        <span class="sep">│</span>
+        <span class="item"
+          ><span class="label">HEALED</span>
+          <span class="val up" id="tkHeal">0</span></span
+        >
+        <span class="sep">│</span>
+        <span class="item"
+          ><span class="label">BLOCKED</span>
+          <span class="val down" id="tkBlock">0</span></span
+        >
+        <span class="sep">│</span>
+        <span class="item"
+          ><span class="label">HEAL RATE</span>
+          <span class="val up" id="tkRate">—</span></span
+        >
+        <span class="sep">│</span>
+        <span class="item"
+          ><span class="label">AI</span>
+          <span class="val" id="tkAI" style="color: var(--cyan)"
+            >INIT</span
+          ></span
+        >
+        <span class="time" id="tkTime">00:00:00</span>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat">
+          <div class="lbl">Incidents</div>
+          <div class="num c-blue" id="sInc">0</div>
+          <div class="bar" id="bInc" style="width: 0%"></div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Healed</div>
+          <div class="num c-green" id="sHeal">0</div>
+          <div class="bar" id="bHeal" style="width: 0%"></div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Blocked</div>
+          <div class="num c-red" id="sBlock">0</div>
+          <div class="bar" id="bBlock" style="width: 0%"></div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Avg Confidence</div>
+          <div class="num c-purple" id="sConf">—</div>
+          <div class="bar" id="bConf" style="width: 0%"></div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Heal Rate</div>
+          <div class="num c-cyan" id="sRate">—</div>
+          <div class="bar" id="bRate" style="width: 0%"></div>
+        </div>
+        <div class="stat">
+          <div class="lbl">AI Model</div>
+          <div class="num c-yellow" id="sModel" style="font-size: 11px">—</div>
+          <div
+            class="bar"
+            style="width: 100%; background: var(--yellow); opacity: 0.3"
+          ></div>
+        </div>
+        <div class="stat">
+          <div class="lbl">Predictions</div>
+          <div class="num" id="sPred" style="color: var(--purple)">0</div>
+          <div
+            class="bar"
+            id="bPred"
+            style="width: 0%; background: var(--purple)"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Pipeline -->
+      <div class="pipe-row">
+        <div class="pipe-stage" id="ps0">
+          <div class="icn">🔍</div>
+          <div class="nm">Detect</div>
+          <div class="det" id="pd0">&nbsp;</div>
+        </div>
+        <div class="pipe-arrow" id="pa0">▸</div>
+        <div class="pipe-stage" id="ps1">
+          <div class="icn">📋</div>
+          <div class="nm">Rules</div>
+          <div class="det" id="pd1">&nbsp;</div>
+        </div>
+        <div class="pipe-arrow" id="pa1">▸</div>
+        <div class="pipe-stage" id="ps2">
+          <div class="icn">🧪</div>
+          <div class="nm">Simulate</div>
+          <div class="det" id="pd2">&nbsp;</div>
+        </div>
+        <div class="pipe-arrow" id="pa2">▸</div>
+        <div class="pipe-stage" id="ps2b">
+          <div class="icn">🔮</div>
+          <div class="nm">Predict</div>
+          <div class="det" id="pd2b">&nbsp;</div>
+        </div>
+        <div class="pipe-arrow" id="pa2b">▸</div>
+        <div class="pipe-stage" id="ps3">
+          <div class="icn">🛡️</div>
+          <div class="nm">Guards</div>
+          <div class="det" id="pd3">&nbsp;</div>
+        </div>
+        <div class="pipe-arrow" id="pa3">▸</div>
+        <div class="pipe-stage" id="ps4">
+          <div class="icn">⚡</div>
+          <div class="nm">Execute</div>
+          <div class="det" id="pd4">&nbsp;</div>
+        </div>
+      </div>
+
+      <!-- Agents -->
+      <div class="panel agents-panel">
+        <div class="panel-hdr">
+          <h3>🤖 AI Agents</h3>
+          <span
+            class="badge"
+            id="agentBadge"
+            style="color: var(--cyan); border: 1px solid var(--cyan)"
+            >5 AGENTS</span
+          >
+        </div>
+        <div class="panel-body" id="agentList">
+          <div class="agent-item" id="ag-triage">
+            <div class="agent-hdr">
+              <span class="agent-icon">🔍</span
+              ><span class="agent-name">Triage</span
+              ><span class="agent-status pending" id="as-triage">IDLE</span>
+            </div>
+            <div class="agent-text" id="at-triage">Waiting for incident...</div>
+          </div>
+          <div class="agent-item" id="ag-root_cause">
+            <div class="agent-hdr">
+              <span class="agent-icon">🧠</span
+              ><span class="agent-name">Root Cause</span
+              ><span class="agent-status pending" id="as-root_cause">IDLE</span>
+            </div>
+            <div class="agent-text" id="at-root_cause">Waiting...</div>
+          </div>
+          <div class="agent-item" id="ag-confidence">
+            <div class="agent-hdr">
+              <span class="agent-icon">📊</span
+              ><span class="agent-name">Confidence</span
+              ><span class="agent-status pending" id="as-confidence">IDLE</span>
+            </div>
+            <div class="agent-text" id="at-confidence">Waiting...</div>
+          </div>
+          <div class="agent-item" id="ag-validator">
+            <div class="agent-hdr">
+              <span class="agent-icon">🛡️</span
+              ><span class="agent-name">Validator</span
+              ><span class="agent-status pending" id="as-validator">IDLE</span>
+            </div>
+            <div class="agent-text" id="at-validator">Waiting...</div>
+          </div>
+          <div class="agent-item" id="ag-postmortem">
+            <div class="agent-hdr">
+              <span class="agent-icon">📝</span
+              ><span class="agent-name">Post-Mortem</span
+              ><span class="agent-status pending" id="as-postmortem">IDLE</span>
+            </div>
+            <div class="agent-text" id="at-postmortem">Waiting...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feed -->
+      <div class="panel feed-panel">
+        <div class="panel-hdr">
+          <h3>📡 Live Feed</h3>
+          <span
+            class="badge"
+            style="color: var(--green); border: 1px solid var(--green)"
+            id="feedCount"
+            >0 EVENTS</span
+          >
+        </div>
+        <div class="panel-body" id="feedList">
+          <div
+            style="
+              color: var(--text3);
+              font-size: 11px;
+              padding: 20px 0;
+              text-align: center;
+            "
+            id="feedEmpty"
+          >
+            Inject chaos or enable auto-demo to begin.
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-panel">
+        <div class="chart-box">
+          <div class="panel-hdr">
+            <h3>📈 Confidence Timeline</h3>
+            <span
+              class="badge"
+              style="color: var(--blue); border: 1px solid var(--blue)"
+              id="chartPts"
+              >0 PTS</span
+            >
+          </div>
+          <canvas id="confChart"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="panel-hdr"><h3>📊 Incident Distribution</h3></div>
+          <canvas id="distChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Predictions -->
+      <div class="panel predict-panel">
+        <div class="panel-hdr">
+          <h3>🔮 Predictions (TTF)</h3>
+          <span
+            class="badge"
+            style="color: var(--purple); border: 1px solid var(--purple)"
+            id="predCount"
+            >0 ACTIVE</span
+          >
+        </div>
+        <div class="panel-body">
+          <div class="predict-grid" id="predGrid">
+            <div class="pred-empty" id="predEmpty">
+              No active predictions — metrics accumulating
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chaos -->
+      <div class="panel chaos-panel">
+        <div class="panel-hdr"><h3>🧨 Chaos Lab</h3></div>
+        <div class="panel-body">
+          <div class="chaos-grid" style="grid-template-columns: repeat(3, 1fr)">
+            <button class="chaos-btn oom" onclick="chaos('oom')">
+              <span class="emoji">💥</span>OOM
+            </button>
+            <button class="chaos-btn crash" onclick="chaos('crashloop')">
+              <span class="emoji">🔄</span>Crash
+            </button>
+            <button class="chaos-btn cpu" onclick="chaos('cpu')">
+              <span class="emoji">🔥</span>CPU
+            </button>
+            <button class="chaos-btn imgpull" onclick="chaos('imagepull')">
+              <span class="emoji">📦</span>Image
+            </button>
+            <button class="chaos-btn node" onclick="chaos('nodenotready')">
+              <span class="emoji">🖥️</span>Node
+            </button>
+            <button class="chaos-btn disk" onclick="chaos('diskpressure')">
+              <span class="emoji">💾</span>Disk
+            </button>
+            <button class="chaos-btn probe" onclick="chaos('readiness')">
+              <span class="emoji">❤️‍🩹</span>Probe
+            </button>
+            <button class="chaos-btn rnd" onclick="chaos('random')">
+              <span class="emoji">🎲</span>Random
+            </button>
+            <button
+              class="chaos-btn"
+              onclick="replay('OOMKilled')"
+              style="border-color: var(--purple)"
+            >
+              <span class="emoji">⏪</span>Replay
+            </button>
+          </div>
+          <div class="demo-toggle">
+            <span>AUTO DEMO</span>
+            <label class="toggle"
+              ><input type="checkbox" id="autoDemo" /><span class="sl"></span
+            ></label>
+            <span id="demoLabel" style="color: var(--text3)">OFF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="panel history-panel">
+        <div class="panel-hdr">
+          <h3>📋 Action History</h3>
+          <span
+            class="badge"
+            style="color: var(--text2); border: 1px solid var(--text3)"
+            id="histCount"
+            >0</span
+          >
+        </div>
+        <div class="panel-body">
+          <table class="hist-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>ID</th>
+                <th>Namespace</th>
+                <th>Pod</th>
+                <th>Action</th>
+                <th>Confidence</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="histBody">
+              <tr id="histEmpty">
+                <td
+                  colspan="7"
+                  style="text-align: center; color: var(--text3); padding: 16px"
+                >
+                  No actions yet
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- /grid -->
+
+    <!-- Detail Modal -->
+    <div
+      class="detail-overlay"
+      id="detailOverlay"
+      onclick="if (event.target === this) closeDetail();"
+    >
+      <div class="detail-modal">
+        <div class="detail-modal-hdr">
+          <h4 id="detailTitle">Event Detail</h4>
+          <button class="detail-modal-close" onclick="closeDetail()">
+            &times;
+          </button>
+        </div>
+        <div class="detail-modal-body" id="detailBody"></div>
+      </div>
+    </div>
+
+    <script>
+      // ── State ───────────────────────────────────────────────────────
+      let confData = [];
+      let dist = {
+        OOMKilled: 0,
+        CrashLoopBackOff: 0,
+        CPUThrottle: 0,
+        ImagePullBackOff: 0,
+        NodeNotReady: 0,
+        DiskPressure: 0,
+        ReadinessProbeFail: 0,
+      };
+      let feedCount = 0;
+      let histCount = 0;
+      let aiModel = "unknown";
+      let predCount = 0;
+      let eventLog = []; // Store last N events for detail views
+
+      // ── Detail Modal ────────────────────────────────────────────────
+      function storeEvent(evt) {
+        eventLog.unshift(evt);
+        if (eventLog.length > 100) eventLog.pop();
+      }
+
+      function showDetail(idx) {
+        const evt = eventLog[idx];
+        if (!evt) return;
+        const d = evt.data;
+        const overlay = document.getElementById("detailOverlay");
+        const title = document.getElementById("detailTitle");
+        const body = document.getElementById("detailBody");
+
+        const typeLabels = {
+          incident: "🔍 Incident Detail",
+          rule: "📋 Rule Match Detail",
+          simulation: "🧪 Simulation Detail",
+          guardrail: "🛡️ Guardrail Detail",
+          action: "⚡ Action Detail",
+          prediction: "🔮 Prediction Detail",
+          prediction_enrichment: "🔮 Enrichment Detail",
+        };
+        title.textContent = typeLabels[evt.type] || evt.type.toUpperCase();
+
+        let html =
+          '<div style="margin-bottom:8px;font-size:9px;color:var(--text3)">TIME: ' +
+          evt.time +
+          "  |  EVENT: " +
+          evt.type.toUpperCase() +
+          "</div>";
+
+        const fieldLabels = {
+          id: "Incident ID",
+          type: "Type",
+          pod: "Pod",
+          namespace: "Namespace",
+          severity: "Severity",
+          message: "Message",
+          actionType: "Action Type",
+          description: "Description",
+          confidence: "Confidence",
+          outcome: "Outcome",
+          raw: "Raw Score",
+          result: "Result",
+          reason: "Reason",
+          status: "Status",
+          predictedType: "Predicted Type",
+          ttf: "Time to Failure",
+          ttfSeconds: "TTF (sec)",
+          recommendation: "Recommendation",
+          currentValue: "Current Value",
+          threshold: "Threshold",
+          trendPerSecond: "Trend/sec",
+          enrichedConfidence: "Enriched Confidence",
+          predictionCount: "Predictions",
+          model: "AI Model",
+          isMock: "Mock Mode",
+        };
+
+        for (const [key, val] of Object.entries(d)) {
+          if (val === undefined || val === null || val === "") continue;
+          const label = fieldLabels[key] || key;
+          let display = val;
+          if (typeof val === "number")
+            display =
+              key === "raw"
+                ? (val * 100).toFixed(1) + "%"
+                : val.toFixed
+                  ? val.toFixed(4)
+                  : val;
+          if (typeof val === "boolean")
+            display = val
+              ? '<span style="color:var(--yellow)">YES</span>'
+              : "NO";
+          html +=
+            '<div class="detail-row"><span class="dl">' +
+            label +
+            '</span><span class="dv">' +
+            display +
+            "</span></div>";
+        }
+
+        body.innerHTML = html;
+        overlay.classList.add("show");
+      }
+
+      function closeDetail() {
+        document.getElementById("detailOverlay").classList.remove("show");
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDetail();
+      });
+
+      // ── Clock ───────────────────────────────────────────────────────
+      setInterval(() => {
+        const d = new Date();
+        document.getElementById("tkTime").textContent = d
+          .toTimeString()
+          .slice(0, 8);
+      }, 1000);
+
+      // ── SSE ─────────────────────────────────────────────────────────
+      let es;
+      function connect() {
+        es = new EventSource("/api/events");
+        es.onmessage = (e) => {
+          try {
+            handleEvent(JSON.parse(e.data));
+          } catch (err) {
+            console.error(err);
+          }
+        };
+        es.onerror = () => {
+          es.close();
+          setTimeout(connect, 2000);
+        };
+      }
+      connect();
+
+      // ── Controls ────────────────────────────────────────────────────
+      document
+        .getElementById("autoDemo")
+        .addEventListener("change", function () {
+          fetch("/api/demo/toggle", { method: "POST" });
+          document.getElementById("demoLabel").textContent = this.checked
+            ? "ON"
+            : "OFF";
+          document.getElementById("demoLabel").style.color = this.checked
+            ? "var(--green)"
+            : "var(--text3)";
+        });
+      function chaos(t) {
+        fetch("/api/chaos/" + t, { method: "POST" });
+      }
+      function replay(t) {
+        fetch("/api/replay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: t }),
+        });
+      }
+
+      // ── Pipeline ────────────────────────────────────────────────────
+      const stgClasses = [
+        "active-detect",
+        "active-rules",
+        "active-sim",
+        "active-guard",
+        "active-exec",
+      ];
+      let clearTimer = null;
+
+      function lightStage(idx, cls, detail) {
+        for (let i = 0; i <= idx; i++) {
+          const s = document.getElementById("ps" + i);
+          if (i < idx) {
+            s.className = "pipe-stage " + stgClasses[i];
+            s.style.opacity = ".4";
+          } else {
+            s.className = "pipe-stage " + cls;
+            s.style.opacity = "1";
+          }
+          if (i > 0)
+            document.getElementById("pa" + (i - 1)).classList.add("lit");
+        }
+        if (detail) document.getElementById("pd" + idx).textContent = detail;
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(clearPipeline, 5000);
+      }
+
+      function clearPipeline() {
+        for (let i = 0; i < 5; i++) {
+          const s = document.getElementById("ps" + i);
+          s.className = "pipe-stage";
+          s.style.opacity = "1";
+          document.getElementById("pd" + i).innerHTML = "&nbsp;";
+          if (i < 4) document.getElementById("pa" + i).classList.remove("lit");
+        }
+        // Clear predict stage
+        const ps2b = document.getElementById("ps2b");
+        ps2b.className = "pipe-stage";
+        ps2b.style.opacity = "1";
+        document.getElementById("pd2b").innerHTML = "&nbsp;";
+        document.getElementById("pa2b").classList.remove("lit");
+      }
+
+      // Pipeline stage click → show last event of that type
+      const stageTypeMap = {
+        ps0: "incident",
+        ps1: "rule",
+        ps2: "simulation",
+        ps2b: "prediction",
+        ps3: "guardrail",
+        ps4: "action",
+      };
+      Object.entries(stageTypeMap).forEach(([stageId, evtType]) => {
+        document.getElementById(stageId).addEventListener("click", () => {
+          const found = eventLog.findIndex((e) => e.type === evtType);
+          if (found >= 0) showDetail(found);
+        });
+      });
+
+      // ── Agents ──────────────────────────────────────────────────────
+      function setAgentStatus(name, status) {
+        const el = document.getElementById("as-" + name);
+        if (!el) return;
+        el.className = "agent-status " + status;
+        if (status === "thinking") el.textContent = "THINKING";
+        else if (status === "done") el.textContent = "DONE";
+        else el.textContent = "IDLE";
+      }
+
+      function setAgentText(name, text, model, isMock) {
+        const el = document.getElementById("at-" + name);
+        if (!el) return;
+        el.classList.remove("typing");
+        // Type out the text character by character
+        el.textContent = "";
+        el.classList.add("typing");
+        let i = 0;
+        const maxLen = Math.min(text.length, 300);
+        const iv = setInterval(() => {
+          if (i >= maxLen) {
+            clearInterval(iv);
+            el.classList.remove("typing");
+            // Add model tag
+            const parent = el.parentElement;
+            let mtag = parent.querySelector(".agent-model");
+            if (!mtag) {
+              mtag = document.createElement("div");
+              mtag.className = "agent-model";
+              parent.appendChild(mtag);
+            }
+            mtag.textContent = isMock ? "⚡ mock" : "🤖 " + model;
+            return;
+          }
+          el.textContent += text[i++];
+        }, 12);
+      }
+
+      function resetAgents() {
+        [
+          "triage",
+          "root_cause",
+          "confidence",
+          "validator",
+          "postmortem",
+        ].forEach((n) => {
+          setAgentStatus(n, "pending");
+          const el = document.getElementById("at-" + n);
+          if (el) {
+            el.textContent = "Waiting...";
+            el.classList.remove("typing");
+          }
+        });
+      }
+
+      // ── Feed ────────────────────────────────────────────────────────
+      const feedColors = {
+        incident: "var(--red)",
+        rule: "var(--orange)",
+        simulation: "var(--blue)",
+        guardrail: "var(--yellow)",
+        action: "var(--green)",
+        agent_result: "var(--cyan)",
+        agent_start: "var(--cyan)",
+        state: "var(--text3)",
+        no_match: "var(--text3)",
+        prediction: "var(--purple)",
+        prediction_enrichment: "var(--purple)",
+      };
+
+      function addFeed(time, color, msg, eventIdx) {
+        const empty = document.getElementById("feedEmpty");
+        if (empty) empty.remove();
+        const list = document.getElementById("feedList");
+        const div = document.createElement("div");
+        div.className = "feed-item";
+        if (eventIdx !== undefined) {
+          div.style.cursor = "pointer";
+          div.onclick = () => showDetail(eventIdx);
+          div.title = "Click for details";
+        }
+        div.innerHTML =
+          '<span class="dot" style="background:' +
+          color +
+          '"></span><span class="tm">' +
+          time +
+          '</span><span class="msg">' +
+          msg +
+          "</span>";
+        list.prepend(div);
+        while (list.children.length > 80) list.removeChild(list.lastChild);
+        feedCount++;
+        document.getElementById("feedCount").textContent =
+          feedCount + " EVENTS";
+      }
+
+      // ── History ─────────────────────────────────────────────────────
+      function addHistory(time, id, ns, pod, actionType, confidence, status) {
+        const empty = document.getElementById("histEmpty");
+        if (empty) empty.remove();
+        const body = document.getElementById("histBody");
+        const tr = document.createElement("tr");
+        const badge =
+          status === "healed"
+            ? '<span class="badge-heal">HEALED</span>'
+            : '<span class="badge-block">BLOCKED</span>';
+        tr.innerHTML =
+          "<td>" +
+          time +
+          '</td><td style="color:var(--cyan)">' +
+          id +
+          "</td><td>" +
+          ns +
+          "</td><td>" +
+          pod +
+          "</td><td>" +
+          actionType +
+          "</td><td>" +
+          (confidence || "—") +
+          "</td><td>" +
+          badge +
+          "</td>";
+        body.prepend(tr);
+        while (body.children.length > 30) body.removeChild(body.lastChild);
+        histCount++;
+        document.getElementById("histCount").textContent = histCount;
+      }
+
+      // ── Predictions ─────────────────────────────────────────────────
+      function addPrediction(d) {
+        const empty = document.getElementById("predEmpty");
+        if (empty) empty.style.display = "none";
+        const grid = document.getElementById("predGrid");
+
+        const card = document.createElement("div");
+        card.className = "pred-card";
+        card.dataset.pod = d.pod;
+
+        const sevColors = {
+          critical: "var(--red)",
+          high: "var(--orange)",
+          medium: "var(--yellow)",
+          low: "var(--text3)",
+        };
+        const sevColor = sevColors[d.severity] || "var(--text3)";
+        const confNum = parseInt(d.confidence) || 0;
+
+        card.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+          '<span style="color:var(--cyan);font-weight:bold;font-size:11px">' +
+          d.pod +
+          "</span>" +
+          '<span style="color:' +
+          sevColor +
+          ';font-size:10px;text-transform:uppercase;font-weight:bold">' +
+          d.severity +
+          "</span>" +
+          "</div>" +
+          '<div class="pred-ttf">' +
+          (d.ttf || "N/A") +
+          "</div>" +
+          '<div style="color:var(--text2);font-size:10px;margin-bottom:4px">' +
+          d.predictedType +
+          "</div>" +
+          '<div class="pred-bar"><div class="pred-bar-fill" style="width:' +
+          confNum +
+          "%;background:" +
+          sevColor +
+          '"></div></div>' +
+          '<div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-top:2px">' +
+          "<span>Conf: " +
+          d.confidence +
+          "</span>" +
+          "<span>Trend: " +
+          (d.trendPerSecond ? d.trendPerSecond.toFixed(2) + "/s" : "—") +
+          "</span>" +
+          "</div>" +
+          '<div style="color:var(--text2);font-size:9px;margin-top:4px;border-top:1px solid #1a2332;padding-top:4px">' +
+          (d.recommendation || "") +
+          "</div>";
+
+        // Replace existing card for same pod or prepend
+        const existing = grid.querySelector('[data-pod="' + d.pod + '"]');
+        if (existing) existing.remove();
+        grid.prepend(card);
+        while (grid.children.length > 9) grid.removeChild(grid.lastChild);
+        predCount++;
+        document.getElementById("predCount").textContent =
+          predCount + " ACTIVE";
+      }
+
+      // ── Stats ───────────────────────────────────────────────────────
+      function updateStats(d) {
+        flashNum("sInc", d.totalIncidents);
+        flashNum("sHeal", d.totalHealed);
+        flashNum("sBlock", d.totalBlocked);
+        document.getElementById("tkInc").textContent = d.totalIncidents;
+        document.getElementById("tkHeal").textContent = d.totalHealed;
+        document.getElementById("tkBlock").textContent = d.totalBlocked;
+
+        const conf = d.avgConfidence;
+        document.getElementById("sConf").textContent =
+          conf > 0 ? conf + "%" : "—";
+
+        const rate = d.healRate;
+        document.getElementById("sRate").textContent = rate ? rate + "%" : "—";
+        document.getElementById("tkRate").textContent = rate ? rate + "%" : "—";
+
+        // Bars
+        const mx = Math.max(d.totalIncidents, 1);
+        document.getElementById("bInc").style.width = "100%";
+        document.getElementById("bHeal").style.width =
+          (d.totalHealed / mx) * 100 + "%";
+        document.getElementById("bBlock").style.width =
+          (d.totalBlocked / mx) * 100 + "%";
+        document.getElementById("bConf").style.width =
+          (parseFloat(conf) || 0) + "%";
+        document.getElementById("bRate").style.width =
+          (parseFloat(rate) || 0) + "%";
+
+        if (d.distribution) {
+          dist = d.distribution;
+          drawDist();
+        }
+        if (d.aiEnabled) {
+          document.getElementById("tkAI").textContent = "LIVE";
+          document.getElementById("tkAI").style.color = "var(--green)";
+        } else {
+          document.getElementById("tkAI").textContent = "MOCK";
+        }
+
+        // Predictions stat
+        const ap = d.activePredictions || 0;
+        flashNum("sPred", ap);
+        document.getElementById("bPred").style.width =
+          Math.min(ap * 20, 100) + "%";
+      }
+
+      function flashNum(id, val) {
+        const el = document.getElementById(id);
+        const old = parseInt(el.textContent) || 0;
+        if (old === val) return;
+        el.textContent = val;
+        el.style.textShadow = "0 0 8px currentColor";
+        setTimeout(() => (el.style.textShadow = "none"), 400);
+      }
+
+      // ── Charts ──────────────────────────────────────────────────────
+      function drawConfChart() {
+        const canvas = document.getElementById("confChart");
+        const ctx = canvas.getContext("2d");
+        const W = (canvas.width = canvas.parentElement.clientWidth);
+        const H = (canvas.height = canvas.parentElement.clientHeight - 32);
+        ctx.clearRect(0, 0, W, H);
+
+        const pad = { t: 12, r: 12, b: 20, l: 36 };
+        const w = W - pad.l - pad.r;
+        const h = H - pad.t - pad.b;
+
+        // Grid
+        ctx.strokeStyle = "#1a2332";
+        ctx.lineWidth = 1;
+        for (let y = 0; y <= 4; y++) {
+          const py = pad.t + (h / 4) * y;
+          ctx.beginPath();
+          ctx.moveTo(pad.l, py);
+          ctx.lineTo(W - pad.r, py);
+          ctx.stroke();
+          ctx.fillStyle = "#3a4a5a";
+          ctx.font = "9px monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(100 - y * 25 + "%", pad.l - 4, py + 3);
+        }
+
+        // Threshold line at 85%
+        const thY = pad.t + h * (1 - 0.85);
+        ctx.strokeStyle = "#ff3b3b44";
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(pad.l, thY);
+        ctx.lineTo(W - pad.r, thY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#ff3b3b88";
+        ctx.font = "8px monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("85% threshold", pad.l + 4, thY - 3);
+
+        if (confData.length < 2) return;
+
+        const n = confData.length;
+        const dx = w / Math.max(n - 1, 1);
+
+        // Gradient fill
+        const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + h);
+        grad.addColorStop(0, "rgba(74,158,255,0.15)");
+        grad.addColorStop(1, "rgba(74,158,255,0)");
+        ctx.beginPath();
+        ctx.moveTo(pad.l, pad.t + h);
+        for (let i = 0; i < n; i++) {
+          const x = pad.l + i * dx;
+          const y = pad.t + h * (1 - confData[i].v / 100);
+          if (i === 0) ctx.lineTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.lineTo(pad.l + (n - 1) * dx, pad.t + h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Line
+        ctx.beginPath();
+        ctx.strokeStyle = "#4a9eff";
+        ctx.lineWidth = 2;
+        for (let i = 0; i < n; i++) {
+          const x = pad.l + i * dx;
+          const y = pad.t + h * (1 - confData[i].v / 100);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Points
+        for (let i = 0; i < n; i++) {
+          const x = pad.l + i * dx;
+          const y = pad.t + h * (1 - confData[i].v / 100);
+          const c =
+            confData[i].v >= 85
+              ? "#00d26a"
+              : confData[i].v >= 60
+                ? "#ffc107"
+                : "#ff3b3b";
+          ctx.beginPath();
+          ctx.arc(x, y, i === n - 1 ? 4 : 2, 0, Math.PI * 2);
+          ctx.fillStyle = c;
+          ctx.fill();
+        }
+
+        // Latest value label
+        if (n > 0) {
+          const last = confData[n - 1];
+          const lx = pad.l + (n - 1) * dx;
+          const ly = pad.t + h * (1 - last.v / 100);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 10px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(Math.round(last.v) + "%", lx, ly - 8);
+        }
+
+        document.getElementById("chartPts").textContent = n + " PTS";
+      }
+
+      function drawDist() {
+        const canvas = document.getElementById("distChart");
+        const ctx = canvas.getContext("2d");
+        const W = (canvas.width = canvas.parentElement.clientWidth);
+        const H = (canvas.height = canvas.parentElement.clientHeight - 32);
+        ctx.clearRect(0, 0, W, H);
+
+        const labels = [
+          "OOMKilled",
+          "CrashLoop",
+          "CPUThrottle",
+          "ImagePull",
+          "NodeDown",
+          "DiskPress",
+          "Readiness",
+        ];
+        const keys = [
+          "OOMKilled",
+          "CrashLoopBackOff",
+          "CPUThrottle",
+          "ImagePullBackOff",
+          "NodeNotReady",
+          "DiskPressure",
+          "ReadinessProbeFail",
+        ];
+        const colors = [
+          "#ff3b3b",
+          "#ffc107",
+          "#4a9eff",
+          "#ff6b9d",
+          "#ff8c42",
+          "#a78bfa",
+          "#2dd4bf",
+        ];
+        const vals = keys.map((k) => dist[k] || 0);
+        const mx = Math.max(...vals, 1);
+
+        const pad = { t: 12, l: 80, r: 40, b: 8 };
+        const barH = 20;
+        const gap = 12;
+        const totalH = labels.length * (barH + gap);
+        const startY = pad.t + (H - pad.t - pad.b - totalH) / 2;
+
+        for (let i = 0; i < labels.length; i++) {
+          const y = startY + i * (barH + gap);
+          const barW = (W - pad.l - pad.r) * (vals[i] / mx);
+
+          // Label
+          ctx.fillStyle = "#7a8a9a";
+          ctx.font = "10px monospace";
+          ctx.textAlign = "right";
+          ctx.fillText(labels[i], pad.l - 8, y + barH / 2 + 3);
+
+          // Bar bg
+          ctx.fillStyle = "#1a2332";
+          ctx.fillRect(pad.l, y, W - pad.l - pad.r, barH);
+
+          // Bar
+          ctx.fillStyle = colors[i];
+          ctx.globalAlpha = 0.8;
+          ctx.fillRect(pad.l, y, barW, barH);
+          ctx.globalAlpha = 1;
+
+          // Value
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 11px monospace";
+          ctx.textAlign = "left";
+          ctx.fillText(vals[i].toString(), pad.l + barW + 6, y + barH / 2 + 4);
+        }
+      }
+
+      // Redraw on resize
+      window.addEventListener("resize", () => {
+        drawConfChart();
+        drawDist();
+      });
+      setTimeout(() => {
+        drawConfChart();
+        drawDist();
+      }, 100);
+
+      // ── Master Event Handler ────────────────────────────────────────
+      function handleEvent(evt) {
+        const d = evt.data;
+        const t = evt.time;
+
+        // Store clickable events for detail modal
+        const clickable = [
+          "incident",
+          "rule",
+          "simulation",
+          "guardrail",
+          "action",
+          "prediction",
+          "prediction_enrichment",
+        ];
+        let evtIdx;
+        if (clickable.includes(evt.type)) {
+          storeEvent(evt);
+          evtIdx = 0; // just pushed to front
+        }
+
+        switch (evt.type) {
+          case "connected":
+            aiModel = d.aiModel || "unknown";
+            document.getElementById("sModel").textContent = aiModel;
+            if (d.aiEnabled) {
+              document.getElementById("tkAI").textContent = "LIVE";
+              document.getElementById("tkAI").style.color = "var(--green)";
+            }
+            resetAgents();
+            break;
+
+          case "incident":
+            resetAgents();
+            lightStage(
+              0,
+              "active-detect",
+              d.type + " " + d.namespace + "/" + d.pod,
+            );
+            addFeed(
+              t,
+              feedColors.incident,
+              "<strong>INCIDENT</strong> " +
+                d.type +
+                " in <code>" +
+                d.namespace +
+                "/" +
+                d.pod +
+                "</code> — " +
+                d.message,
+              evtIdx,
+            );
+            break;
+
+          case "agent_start":
+            setAgentStatus(d.agent, "thinking");
+            addFeed(
+              t,
+              feedColors.agent_start,
+              "<strong>AGENT</strong> " +
+                d.agent.toUpperCase() +
+                " analysing...",
+            );
+            break;
+
+          case "agent_result":
+            setAgentStatus(d.agent, "done");
+            setAgentText(d.agent, d.summary || d.details, d.model, d.isMock);
+            break;
+
+          case "rule":
+            lightStage(1, "active-rules", d.actionType);
+            addFeed(
+              t,
+              feedColors.rule,
+              "<strong>RULE</strong> → <code>" +
+                d.actionType +
+                "</code>: " +
+                d.description,
+              evtIdx,
+            );
+            break;
+
+          case "simulation":
+            lightStage(2, "active-sim", "Conf: " + d.confidence);
+            addFeed(
+              t,
+              feedColors.simulation,
+              "<strong>SIM</strong> confidence <strong>" +
+                d.confidence +
+                "</strong> — " +
+                d.outcome.replace(/_/g, " "),
+              evtIdx,
+            );
+            confData.push({ t: t, v: d.raw * 100, id: "" });
+            if (confData.length > 50) confData.shift();
+            drawConfChart();
+            break;
+
+          case "guardrail":
+            if (d.result === "passed") {
+              lightStage(3, "active-guard", "✓ Passed");
+              addFeed(
+                t,
+                feedColors.guardrail,
+                "<strong>GUARD</strong> ✓ " + d.reason,
+                evtIdx,
+              );
+            } else {
+              lightStage(3, "active-guard-fail", "✗ " + d.reason);
+              addFeed(
+                t,
+                "var(--red)",
+                "<strong>GUARD BLOCKED</strong> — " + d.reason,
+                evtIdx,
+              );
+            }
+            break;
+
+          case "action":
+            if (d.status === "healed") {
+              lightStage(4, "active-exec", "✓ " + d.type);
+              addFeed(
+                t,
+                "var(--green)",
+                "<strong>✓ HEALED</strong> <code>" +
+                  d.type +
+                  "</code> on " +
+                  d.namespace +
+                  "/" +
+                  d.pod +
+                  " (" +
+                  d.confidence +
+                  ")",
+                evtIdx,
+              );
+              addHistory(
+                t,
+                d.id,
+                d.namespace,
+                d.pod,
+                d.type,
+                d.confidence,
+                "healed",
+              );
+            } else {
+              lightStage(4, "active-exec-fail", "✗ Blocked");
+              addFeed(
+                t,
+                "var(--red)",
+                "<strong>✗ BLOCKED</strong> <code>" +
+                  d.type +
+                  "</code> on " +
+                  d.namespace +
+                  "/" +
+                  d.pod +
+                  " — " +
+                  d.reason,
+                evtIdx,
+              );
+              addHistory(t, d.id, d.namespace, d.pod, d.type, "—", "blocked");
+            }
+            break;
+
+          case "no_match":
+            addFeed(
+              t,
+              feedColors.no_match,
+              "No rule matched — incident cleared",
+            );
+            clearPipeline();
+            break;
+
+          case "prediction":
+            addPrediction(d);
+            addFeed(
+              t,
+              "var(--purple)",
+              "<strong>🔮 PREDICT</strong> " +
+                d.predictedType +
+                " on <code>" +
+                d.pod +
+                "</code> — TTF: <strong>" +
+                (d.ttf || "—") +
+                "</strong> (" +
+                d.confidence +
+                ")",
+              evtIdx,
+            );
+            break;
+
+          case "prediction_enrichment":
+            // Light the predict pipeline stage
+            const ps2b = document.getElementById("ps2b");
+            ps2b.className = "pipe-stage active-predict";
+            ps2b.style.opacity = "1";
+            document.getElementById("pa2b").classList.add("lit");
+            document.getElementById("pd2b").textContent =
+              d.predictionCount + " pred → " + d.enrichedConfidence;
+            // Also dim prior stages
+            ["ps0", "ps1", "ps2"].forEach((id) => {
+              document.getElementById(id).style.opacity = ".4";
+            });
+            addFeed(
+              t,
+              "var(--purple)",
+              "<strong>🔮 ENRICHED</strong> confidence → <strong>" +
+                d.enrichedConfidence +
+                "</strong> (" +
+                d.predictionCount +
+                " predictions)",
+              evtIdx,
+            );
+            clearTimeout(clearTimer);
+            clearTimer = setTimeout(clearPipeline, 5000);
+            break;
+
+          case "stats":
+            updateStats(d);
+            break;
+        }
+      }
+    </script>
+  </body>
+</html>

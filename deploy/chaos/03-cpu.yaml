@@ -1,0 +1,41 @@
+# CPU burn victim — consumes all CPU past its 100m limit → throttled
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaos-cpu
+  namespace: healios-chaos
+  labels:
+    app: chaosapp
+    chaos: cpu
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chaosapp
+      chaos: cpu
+  template:
+    metadata:
+      labels:
+        app: chaosapp
+        chaos: cpu
+    spec:
+      containers:
+        - name: chaosapp
+          image: healios/chaosapp:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: CHAOS_MODE
+              value: "cpu"
+            - name: CHAOS_DELAY_SEC
+              value: "15"
+            - name: CHAOS_CPU_THREADS
+              value: "4"
+          resources:
+            requests:
+              memory: 32Mi
+              cpu: 50m
+            limits:
+              memory: 64Mi
+              cpu: 100m
+          ports:
+            - containerPort: 8080
